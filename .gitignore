@@ -1,0 +1,11 @@
+node_modules/
+public/
+dist/
+out/
+.netlify/
+.openai/
+owner/
+.env
+.env.*
+*.log
+.DS_Store
