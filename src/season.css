@@ -1,0 +1,105 @@
+/* Short races up front, results and cloud controls inside the driver menu. */
+#menu #records{background:linear-gradient(158deg,#283b6f,#151f44 65%,#37285d);border-color:#122140;box-shadow:inset 0 0 0 2px #ffdd59,0 3px 0 var(--ink),0 4px 12px #0a193530;gap:.32em;padding:.42em .64em .47em .38em}
+#records svg{width:1.86em;height:1.86em}
+#records small{font-size:.69em;letter-spacing:.09em;color:#ffdf58}
+#menu #records strong{font-size:.99em;color:#fff;font-style:italic}
+#tour #streets{background:linear-gradient(160deg,#e75125,#be2444 48%,#a81d37 50%,#87182d);border-color:#341631;box-shadow:inset 0 2px 0 #ffbd90aa,0 3px #321832,0 6px 10px #0d18334a}
+#tour #streets svg{color:#ffea64}
+#tour{top:47%}
+#tour button{min-width:11.4em;height:clamp(39px,6.35vh,68px);padding-right:.78em}
+#menu button:focus-visible,#actions button:focus-visible,#modal button:focus-visible{outline:3px solid #7afff1;outline-offset:2px}
+#localCall{position:absolute;right:var(--side);bottom:calc(var(--bottom) + 85px);background:#111f3be8;border-left:4px solid #ffd01b;border-radius:8px;color:#ffedc1;padding:.46em .75em;max-width:30vw;font-size:clamp(14px,2.3vh,22px);font-weight:850;line-height:1.24;text-shadow:0 1px 1px #0009;pointer-events:none}
+#info .meterSwitch{display:flex;gap:12px;font-size:16px;align-items:center;line-height:1.22;color:#fff;font-weight:800;cursor:pointer;text-align:left}
+#info .meterSwitch input{width:22px;height:22px;min-height:22px;flex:0 0 auto;margin:0;accent-color:#ffd335}
+#info .meterSwitch:has(input:disabled){opacity:.6}
+#info .featureNote{font-size:13px;text-align:left;color:#c6def2;line-height:1.4;font-weight:600;letter-spacing:0;margin:8px 0 2px}
+#info .driverCard{display:flex;align-items:center;gap:15px;border:2px solid #3b557d;padding:12px 14px;border-radius:14px;margin:12px 0 18px;background:#152642;text-align:left}
+.driverCard svg{width:43px;height:43px}
+.driverCard strong{display:block;font-size:22px;line-height:1.15;color:#ffdf65;font-variant-numeric:tabular-nums}
+#info .driverCard small{display:block;letter-spacing:.025em;font-size:13px;color:#dcf6ff;line-height:1.35}
+#game[data-mode=profile] #choices button,#game[data-mode=cloud] #choices button{min-height:43px;height:auto;font-size:16px;padding:9px 14px}
+#game[data-mode=profile] #choices button:first-child{flex:1 0 100%}
+#info .cloudKey{width:100%;padding:12px 4px;border-radius:9px;background:#0c1b39;color:#fff5a1;text-align:center;border:2px solid #739cb8;font:700 clamp(11px,3.3vw,16px)/1.15 ui-monospace,monospace;user-select:text;-webkit-user-select:text;margin:10px 0 0;touch-action:manipulation}
+#info .saveNote{font-weight:700;color:#a8fff6;font-size:14px;line-height:1.4;letter-spacing:0}
+#info .saveNote.error{color:#ffc6aa}
+#info .saveNote:empty{display:none}
+#info .saveNote:focus{outline:none}
+#game[data-mode=cloud] #heading{padding-inline:12px}
+#game[data-mode=cloud] #info p{font-size:15px}
+#game[data-mode=cloud] button:disabled{opacity:.55;cursor:wait}
+#game[data-mode=cloud] #info h2{font-size:18px;margin:0 0 8px}
+#game[data-mode=over] #info .minuteBest{color:#85fff6;font-size:15px;line-height:1.32;margin:10px 0 3px}
+@media(max-height:510px) and (orientation:landscape){
+ #tour{top:49%;gap:7px}
+ #tour button{min-height:25px;height:8.1vh;font-size:clamp(10px,2.99vh,14px)}
+ #game[data-mode=menu] #actions .square{width:clamp(30px,8.5vh,40px);font-size:20px}
+ #game[data-mode=menu] #actions{gap:6px}
+ #menu #records{font-size:clamp(12px,3.75vh,18px)}
+}
+@media(max-width:860px) and (orientation:portrait),(max-aspect-ratio:10/11){
+ #tour{top:35.9%;gap:1.35vw;width:min(92vw,525px)}
+ #tour button{font-size:clamp(10px,2.72vw,16px);padding:.34em .24em .3em;height:clamp(43px,6.6vh,72px);min-width:0;flex:1 1 0;flex-direction:column;gap:.23em}
+ #tour button svg{height:1.56em;width:1.56em}
+ #tour #streets{flex:1.15 1 0}
+ #menu #records{font-size:clamp(14px,4.2vw,19px)}
+ #game[data-mode=menu] #actions .square{width:clamp(35px,10.7vw,49px)}
+ #game[data-mode=menu] #actions{gap:clamp(5px,1.75vw,9px)}
+ #localCall{left:50%;transform:translateX(-50%);right:auto;max-width:88vw;width:max-content;top:26%;bottom:auto;font-size:14px;text-align:center;line-height:1.24}
+}
+@media(orientation:portrait) and (max-height:690px){
+ #tour{top:37%}
+ #tour button{font-size:clamp(9px,2.52vw,13px);height:clamp(36px,6.8vh,46px)}
+ #menu #branding{top:calc(var(--top) + 49px)}
+ #menu #logo{width:min(74vw,39vh)}
+}
+@media(orientation:portrait) and (max-height:580px){
+ #menu #branding{gap:3px;top:calc(var(--top) + 43px)}
+ #menu #logo{width:min(72vw,36vh)}
+ #menu .cities{height:48px}
+ #tour{top:38%}
+}
+@media(orientation:landscape) and (max-aspect-ratio:3/2){
+ #game[data-mode=menu] #actions{display:grid;grid-template-columns:auto auto;gap:7px}
+ #game[data-mode=menu] #help{grid-column:2}
+ #menu #logo{width:56vw}
+ #menu #records{font-size:clamp(13px,1.7vw,22px)}
+ #tour button{font-size:clamp(11px,1.6vw,22px)}
+}
+@media (orientation:landscape) and (max-height:540px){
+ #localCall{bottom:auto;top:30%;max-width:24vw;font-size:12px}
+}
+/* Voice Booth is a player control. The dot only appears while live detection is on. */
+#actions #booth{position:relative;background:linear-gradient(165deg,#2093b7,#076188 50%,#07456a);color:#e1ffff;gap:4px;border-color:#0e2339;box-shadow:inset 0 2px #83ecff9d,0 3px 0 #0e213c}
+#actions #booth span{font-style:italic;letter-spacing:.015em;font-size:.54em;text-transform:uppercase}
+#game[data-mode=menu] #actions{align-items:start}
+#game[data-mode=menu] #actions #booth{width:auto;aspect-ratio:auto;height:clamp(43px,5.65vh,55px);padding:0 11px;border-radius:13px}
+@media(min-width:1141px) and (min-aspect-ratio:5/3){
+ #game[data-mode=menu] #actions #booth{background:linear-gradient(165deg,#2093b7,#076188 50%,#07456a)}
+}
+#game:not([data-mode=menu]) #booth span{display:none}
+#booth.live::after{content:"";position:absolute;right:-3px;top:-3px;width:10px;height:10px;background:#ff4e49;box-shadow:0 0 0 2px #fff;border-radius:50%}
+#game[data-mode=micAsk] #choices{gap:11px}
+#game[data-mode=micAsk] #choices button{font-size:17px}
+#game[data-mode=micAsk] #choices button:disabled{opacity:.48}
+dialog.rushHub[open]{height:fit-content;margin:auto}
+@media(max-width:1140px),(max-aspect-ratio:5/3){
+ #game[data-mode=menu] #actions #booth{width:clamp(35px,10.7vw,49px);aspect-ratio:1;height:auto;padding:0;border-radius:30%}
+ #actions #booth span{display:none}
+}
+@media(orientation:landscape) and (max-aspect-ratio:3/2){
+ #game[data-mode=menu] #actions{grid-template-columns:auto auto;gap:6px}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #game[data-mode=menu] #actions #booth{width:clamp(30px,8.5vh,40px)}
+}
+@media(max-width:357px) and (orientation:portrait){
+ #game[data-mode=menu] #actions .square,#game[data-mode=menu] #actions #booth{width:33px;border-width:2px;font-size:20px}
+ #game[data-mode=menu] #actions{gap:4px}
+ #menu #records{font-size:13px}
+ #menu #branding{max-width:100vw}
+}
+@media (max-width:940px) and (orientation:portrait){
+ #game[data-race=true] #actions #booth{order:3}
+ #game[data-race=true] #localCall{top:31%;max-width:84vw}
+ #game[data-race=true] #actions{gap:6px}
+}

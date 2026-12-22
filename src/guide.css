@@ -1,0 +1,24 @@
+#driveGuide{width:min(450px,94vw)}
+.driveCard{text-align:left;padding:22px}
+.driveTag{font-size:11px;letter-spacing:.16em;font-weight:900;color:#78eaff;text-transform:uppercase}
+.driveTag::before{display:inline-block;content:"";width:28px;height:10px;background:repeating-conic-gradient(#ffda40 0 25%,transparent 0 50%) 0 /10px 10px;transform:skew(-12deg);margin-right:9px}
+#driveGuide h2{margin:6px 0 14px}
+#driveGuide p{font-size:12px;line-height:1.4;color:#bcd5ee;margin:8px 0 0}
+#driveGuide dl{display:grid;gap:5px;margin:0}
+#driveGuide dl>div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:10px;background:#07193691;padding:8px 10px;font-weight:800;font-size:14px}
+#driveGuide dt{font-weight:750;color:#ecf5ff}
+#driveGuide dd{margin:0;color:#ffe176;font-size:13px;text-align:right;display:flex;align-items:center;gap:4px}
+#driveGuide kbd{display:inline-block;text-align:center;font:900 13px/1.15 system-ui,sans-serif;color:#0b2340;border-radius:6px;min-width:23px;background:#e8f6ff;padding:3px 6px;box-shadow:0 2px #97bcdd}
+#guideRemember{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;cursor:pointer;padding:9px 0 3px;min-height:38px}
+#guideHide{margin:0;accent-color:#ffcf1e;width:21px;height:21px}
+#driveGuide #guideGo{margin:9px 0 1px}
+@media(max-height:540px) and (orientation:landscape){
+ #driveGuide{width:min(94vw,685px)}.driveCard{padding:12px 18px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+ #driveGuide h2{margin:0 0 10px;font-size:24px}
+ .driveTag,#driveGuide h2,#driveGuide dl,#driveGuide p{grid-column:1/-1}
+ #driveGuide dl{grid-template-columns:1fr 1fr;gap:4px}
+ #driveGuide dl>div{font-size:13px;padding:6px 9px}
+ #driveGuide dd,#driveGuide kbd{font-size:12px}
+ #driveGuide #guideGo{padding:11px 8px 13px;font-size:16px}
+}
+@media(max-width:375px){.driveCard{padding:14px}#driveGuide dl>div{padding:7px 8px;font-size:13px}#driveGuide dd{font-size:12px}}

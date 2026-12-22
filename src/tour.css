@@ -1,0 +1,62 @@
+/* Secondary routes into the garage stay off the driving HUD. */
+#tour{position:absolute;top:46%;left:var(--side);transform:translateY(-50%) skew(-4deg);display:flex;flex-direction:column;gap:clamp(9px,1.55vh,17px);align-items:start}
+#tour button{height:clamp(41px,6.65vh,66px);padding:0 .98em 0 .7em;gap:.6em;justify-content:flex-start;min-width:9.45em;letter-spacing:.01em;color:#fff;line-height:1;font-size:clamp(14px,2.06vh,23px);font-weight:900;text-transform:uppercase;font-style:italic;text-shadow:0 2px #111f3a;border:3px solid #111f3e;border-radius:.8em;background:linear-gradient(160deg,#3e5c88,#283e67 48%,#1f3559 50%,#192a4c);box-shadow:inset 0 2px 0 #a4ccff63,0 3px 0 #0e1a34,0 5px 9px #0d183338}
+#tour button svg{color:#ffd425;width:1.45em;height:1.45em;filter:drop-shadow(0 2px 0 #0b193d)}
+#tour #workshop svg{color:#6af6ff}
+#tour button:focus-visible,.mixRack :focus-visible,#info button:focus-visible{outline:3px solid #89ffff;outline-offset:2px}
+#records.goal{background:linear-gradient(162deg,#30467d 0%,#252b5d 45%,#181d4b 47%);border-color:#172144;box-shadow:0 3px #152040,inset 0 0 0 2px #ffdc5f}
+#records.goal strong{color:#ffe84b}
+#hud #nitro.charged{background:linear-gradient(165deg,#fff89b,#ffc71b 55%,#ff9028);box-shadow:0 4px #151937,0 0 17px #ffbd5090;color:#14213d}
+#hud #nitro.burning{background:linear-gradient(150deg,#792478,#381542);border-color:#ffd429;color:#fff089}
+#meters.rocket{color:#ffdb52;text-shadow:1px 2px #832538}
+#driftReadout.chase{color:#fff8e2;background:#9e2735;border-color:#ffb569}
+#game[data-mode=over] #modal{width:min(530px,93vw);padding:20px 21px 22px}
+#game[data-mode=over] #heading{margin:4px 18px 9px;font-size:clamp(23px,4vh,35px)}
+#game[data-mode=over] #choices{margin-top:16px;gap:11px}
+#game[data-mode=over] #choices button{height:42px;font-size:15px;min-height:42px}
+#game[data-mode=over] #choices .primary{flex-basis:100%;font-size:20px;height:51px}
+#info .raceDetail{font-size:14px;margin:.55em auto;color:#dff3ff}
+#info .gain{color:#97ffbf;font-weight:800;margin:.52em auto}
+#info .timeWin{font-size:18px;color:#83ffdc;font-weight:900}
+#info .timeLoss{color:#ffdc6b;font-weight:900}
+#info .recap{border-radius:13px;background:#0e1b3866;padding:8px 13px;margin-top:12px;font-size:14px}
+.recap summary{cursor:pointer;font-weight:850;color:#bff9ff}
+#info .recap .row{padding:6px 0}
+#info .boardForm{margin-top:10px}
+.boardForm button{font-size:14px;font-weight:900;min-height:36px;border:1px solid #76f2ffe3;background:#0e2543a1;padding:6px 14px;border-radius:10px;margin:5px auto;color:#9af7ff}
+.boardForm button:disabled{color:white;border-color:#ffffff55;cursor:default}
+#info .boardForm small{display:block;color:#d6e2f4;font-size:12px;line-height:1.3}
+.mixRack{display:grid;gap:14px;text-align:left;color:#ffdb46;font-weight:900}
+.mixRack label{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}
+.mixRack select,.mixRack input{grid-column:1/-1;width:100%;accent-color:#ffcf1a;min-height:32px;cursor:pointer}
+.mixRack output{font-weight:800;color:white;font-variant-numeric:tabular-nums}
+.mixRack select{padding:10px 14px;font:inherit;color:#fff;border-radius:12px;background:#112849;border:2px solid #0b1730}
+#info .mixRack small{color:#d2e8ff;font-weight:600}
+@media(max-width:860px) and (orientation:portrait),(max-aspect-ratio:10/11){
+ #tour{top:35.8%;left:50%;transform:translateX(-50%) skew(-3deg);flex-direction:row;gap:1.5vw}
+ #tour button{min-width:auto;padding:0 .72em;height:clamp(37px,5vh,54px);font-size:clamp(11px,3.05vw,18px);gap:.44em;border-width:2px}
+ #tour button svg{width:1.32em;height:1.32em}
+ #menu #logo{width:min(89vw,49vh)}
+ #menu #branding{top:max(calc(var(--top) + 62px),9.3vh)}
+ #game[data-mode=over] #modal{padding:14px}
+ #game[data-mode=over] #choices button{font-size:14px}
+}
+@media(max-width:680px) and (orientation:portrait){
+ #cityName #track{font-size:clamp(10px,2.95vw,12px);letter-spacing:0;text-transform:none;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance;line-height:1.12}
+ .cities{height:clamp(53px,7.35vh,69px)}
+}
+@media(orientation:portrait) and (max-height:680px){
+ #menu #branding{top:calc(var(--top) + 56px);gap:.7vh}
+ #menu #logo{width:min(74vw,42vh)}
+ #tour{top:35.5%}
+ #tour button{height:33px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #tour{top:50%;gap:7px}
+ #tour button{height:9vh;min-height:28px;font-size:clamp(10px,3vh,14px);border-width:2px}
+ #game[data-mode=over] #modal{max-height:94vh}
+}
+@media(max-width:370px){
+ #tour button{padding:0 .42em}
+ #tour{gap:1.2vw}
+}

@@ -1,0 +1,87 @@
+/* Race poster with dedicated controls above and below the scrolling race details. */
+dialog.streetLeague{
+  --g:clamp(9px,1.8vh,14px);--p:clamp(11px,3.4vw,20px);
+  width:min(682px,95vw);max-width:95vw;max-height:min(95dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px));
+  padding:0;border:3px solid #081733;border-radius:24px;touch-action:pan-y;overflow:hidden;
+  color:#fff;font:800 15px/1.25 "Avenir Next",system-ui,sans-serif;
+  background:linear-gradient(150deg,#385a8d,#233e68 43%,#172c4e);box-shadow:0 5px 0 #07162d,inset 0 2px #bfd4ff77,0 15px 50px #081633a8
+}
+dialog.streetLeague[open]{display:flex;flex-direction:column}
+.streetLeague::backdrop{background:#02102bb8;backdrop-filter:blur(4px)}
+.streetLeague :is(p,h2,h3,h4){margin:0}
+.streetLeague :is(button,input,select){border-radius:11px;min-width:0;touch-action:manipulation;outline-offset:2px}
+.streetLeague :is(button,input,select):focus-visible{outline:3px solid #afffff}
+.streetLeague :is(header,footer),.sl-tabs,.sl-row,.sl-hero,.sl-details label,.sl-plate>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.streetLeague :is(header,footer){flex:none;padding:var(--g) var(--p)}
+.streetLeague header{padding-bottom:0}
+.streetLeague h2{display:flex;align-items:center;gap:.4em;font-size:clamp(20px,5vw,26px);text-transform:uppercase;letter-spacing:-.04em;font-style:italic;text-shadow:0 3px #102444;font-weight:1000}
+.streetLeague h2 svg{filter:drop-shadow(0 2px 0 #152441)}
+.streetLeague .sl-close{width:37px;height:37px;font-size:25px;border-width:2px}
+.sl-tabs{flex:none;margin:var(--g) var(--p) 0;background:#0d2141;padding:4px;border-radius:14px;gap:4px;box-shadow:0 1px #b8efff3d}
+.sl-tabs button{flex:1;min-height:38px;font-size:clamp(13px,3.7vw,16px)}
+.sl-tabs button:nth-child(2){flex:1.2}
+.sl-body{min-height:0;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;padding:var(--g) var(--p) calc(var(--g) + 3px);scrollbar-width:thin}
+.sl-grid{display:grid;grid-template-columns:155px minmax(0,1fr);gap:var(--g)}
+.sl-row{align-items:stretch;flex-direction:column;gap:8px}
+.sl-row button,.sl-clear{position:relative;background:linear-gradient(#416799,#25436c);border:2px solid #0e203d;box-shadow:inset 0 1px #c2edff6b,0 2px #0c1f38}
+.sl-row button{flex:1 0 auto;justify-content:flex-start;gap:10px;padding:10px;font-size:15px}
+.sl-row button :is(svg,em){width:24px;height:24px;line-height:24px;color:#7aeeff;font-weight:1000}
+.sl-row button b{position:absolute;top:-4px;right:-4px;border-radius:50%;font-size:11px;background:#66f2c7;border:2px solid #0c1f3e;color:#0e2547;width:18px;height:18px;display:grid;place-items:center}
+.sl-row [aria-pressed=true],.sl-tabs [aria-pressed=true]{
+  background:linear-gradient(#fffba4,#ffe246 47%,#ffcc20 50%,#ffa110);color:#132445;
+  text-shadow:0 1px #fff4a5;box-shadow:inset 0 2px #fffba0,inset 0 -3px #e5870e,0 2px #0a1e3a
+}
+.sl-row [aria-pressed=true] :is(svg,em){color:inherit}
+.sl-details{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sl-hero{
+  position:relative;isolation:isolate;overflow:hidden;border-radius:15px;border:2px solid #0c1b36;
+  padding:15px;min-height:clamp(125px,20vh,165px);background:#2668a4;box-shadow:0 2px #091932
+}
+.sl-hero>div{width:68%;text-shadow:0 2px 3px #091832}
+.sl-hero::before,.sl-sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
+.sl-hero::before{content:"";z-index:-1;background:linear-gradient(105deg,#102448fa 0%,#122949e8 38%,#0c204897 62%,transparent 79%),linear-gradient(transparent 50%,#0b173b99)}
+.sl-hero::after{position:absolute;content:"";bottom:0;left:-5px;width:42%;height:6px;background:repeating-linear-gradient(116deg,#ffce29 0 13px,transparent 14px 19px)}
+.streetLeague small{display:block;font-size:clamp(11px,2.8vw,13px);font-weight:900;color:#ffdf68;text-transform:uppercase;letter-spacing:.04em}
+.streetLeague h3{font-size:clamp(23px,6vw,32px);font-weight:1000;line-height:1.03;font-style:italic;letter-spacing:-.04em;margin:5px 0 7px;text-wrap:balance;text-shadow:0 3px #0a1731}
+.streetLeague p{font-weight:650;color:#d9ebff;font-size:clamp(13px,3.4vw,15px)}
+.sl-ride{position:absolute;right:1%;bottom:6%;width:32%;height:83%;object-fit:contain;filter:drop-shadow(0 6px 3px #07172db3)}
+.sl-details section,.sl-unlock{flex:1;display:grid;align-content:center;gap:5px;background:#102545;border-radius:13px;padding:12px 14px}
+.sl-details h4{font-size:clamp(17px,5vw,21px);font-weight:900;line-height:1.14}
+.sl-unlock{color:#86ffca;background:#12384d;box-shadow:inset 0 0 0 1px #6cedd258}
+.sl-details label{color:#cce3ff;font-size:14px;min-height:36px}
+.sl-details :is(select,input),.sl-plate input{color:white;background:#112643;border:2px solid #0c1934;padding:10px;font:inherit}
+.sl-details select{flex:1;width:0;padding-inline:8px}
+.streetLeague footer{background:#102445;border-top:1px solid #517299;padding-bottom:calc(var(--g) + 5px)}
+.streetLeague footer p{font-size:clamp(11px,3vw,13px);margin-top:4px}
+.sl-bank{color:#ffdc46;font-size:clamp(15px,3.9vw,19px)}
+.streetLeague .sl-go{flex:none;font-size:clamp(16px,4.5vw,22px);min-height:48px;border-width:3px;padding:0 .83em}
+.sl-go:disabled{cursor:default;filter:grayscale(.85);opacity:.7}
+.sl-plate{text-align:center;background:#0d2242;padding:clamp(14px,4vw,27px);border-radius:15px}
+.sl-plate>div{margin:auto;max-width:380px}
+.sl-plate p{max-width:380px;margin:0 auto 14px}
+.sl-plate input{width:100%;flex:1;user-select:text;-webkit-user-select:text;touch-action:auto;font:900 18px/1.15 ui-monospace,monospace;letter-spacing:.08em;background:#263f65}
+.sl-clear{min-height:43px;padding-inline:14px}
+.sl-plate .sl-tag{width:min(100%,320px);margin:5px auto 25px;background:linear-gradient(#fff4a3,#ffb800);border-radius:10px;border:3px solid #ffce51;box-shadow:inset 0 0 0 3px #0b1b34,0 3px 0 #b4730e,0 6px 24px #060d21;color:#061531;padding:7px 10px;font:1000 clamp(23px,7vw,35px)/1.3 ui-monospace,monospace;letter-spacing:.035em;rotate:-3deg}
+.sl-tag b{font:900 12px system-ui;background:#21579d;color:white;padding:16px 3px 3px;border-radius:4px}
+.sl-tag strong{flex:1}
+@media(max-width:550px){
+  .sl-grid{grid-template-columns:minmax(0,1fr)}
+  .sl-row{flex-direction:row;gap:5px}
+  .sl-row button{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;font-size:clamp(10px,2.72vw,13px);padding:7px 0;letter-spacing:-.02em;text-wrap:balance}
+  .sl-row button :is(svg,em){height:21px;line-height:21px}
+  .sl-hero{min-height:126px;padding:12px}
+  .sl-details section,.sl-unlock{padding:10px 12px}
+}
+@media(max-height:555px){
+  dialog.streetLeague{--g:7px;border-radius:16px}
+  .streetLeague .sl-close{display:flex;position:absolute;top:8px;right:8px}
+  .streetLeague header{display:contents}
+  .sl-tabs{margin-right:56px}
+  .streetLeague h2{display:none}
+  .sl-tabs button{min-height:31px}
+  .sl-hero{min-height:105px}
+  .sl-row button{padding-block:5px}
+  .sl-details{gap:7px}
+  .streetLeague .sl-go{min-height:38px}
+  .streetLeague footer p{margin-top:0}
+}

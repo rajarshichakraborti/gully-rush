@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+ <defs>
+  <linearGradient id="milk" x2="0" y2="1"><stop offset="0" stop-color="white"/><stop offset=".54" stop-color="#fffef3"/><stop offset=".55" stop-color="#ffe2a9"/><stop offset="1" stop-color="#fff7d8"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop offset="0" stop-color="#fff86c"/><stop offset=".49" stop-color="#ffcc1a"/><stop offset=".507" stop-color="#ff9d0a"/><stop offset="1" stop-color="#ff6411"/></linearGradient>
+  <linearGradient id="ink" x2="0" y2="1"><stop stop-color="#15264d"/><stop offset=".57" stop-color="#172951"/><stop offset="1" stop-color="#08142e"/></linearGradient>
+  <linearGradient id="checks" x2="0" y2="1"><stop stop-color="#30518a"/><stop offset="1" stop-color="#192c53"/></linearGradient>
+  <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#ffef72"/><stop offset=".83" stop-color="#ffb51b"/><stop offset="1" stop-color="#ff7c0d"/></linearGradient>
+  <path id="g" d="M75 33H48v-8H30v54h19V65H38V45h38v42l-17 16H18L1 88V16L18 1h42l15 14Z"/>
+  <path id="r" fill-rule="evenodd" transform="translate(-284)" d="M368 1h57l18 15v34l-13 12 18 41h-32l-13-35h-6v35h-29Zm29 24v21h17V25Z"/>
+  <g id="gr"><use xlink:href="#g"/><use xlink:href="#r"/></g>
+ </defs>
+ <rect width="512" height="512" fill="url(#ink)"/>
+ <g fill="url(#checks)" transform="translate(4 29) rotate(-7 256 67) skewX(-12)"><rect x="0" y="0" width="42" height="42"/><rect x="84" y="0" width="42" height="42"/><rect x="168" y="0" width="42" height="42"/><rect x="252" y="0" width="42" height="42"/><rect x="336" y="0" width="42" height="42"/><rect x="420" y="0" width="42" height="42"/><rect x="504" y="0" width="42" height="42"/><rect x="588" y="0" width="42" height="42"/><rect x="-42" y="42" width="42" height="42"/><rect x="42" y="42" width="42" height="42"/><rect x="126" y="42" width="42" height="42"/><rect x="210" y="42" width="42" height="42"/><rect x="294" y="42" width="42" height="42"/><rect x="378" y="42" width="42" height="42"/><rect x="462" y="42" width="42" height="42"/><rect x="546" y="42" width="42" height="42"/><rect x="0" y="84" width="42" height="42"/><rect x="84" y="84" width="42" height="42"/><rect x="168" y="84" width="42" height="42"/><rect x="252" y="84" width="42" height="42"/><rect x="336" y="84" width="42" height="42"/><rect x="420" y="84" width="42" height="42"/><rect x="504" y="84" width="42" height="42"/><rect x="588" y="84" width="42" height="42"/></g>
+ <g fill="#101b38">
+   <path d="M-30 202 550 67v99L0 241z"/>
+   <path d="m0 367 512-123v54L0 429z"/>
+ </g>
+ <g fill="url(#rim)" transform="skewY(-7)">
+   <path d="M-50 201h250v23L-50 239zM-30 261h127v14l-127 7zM548 296H374v27l174-10zM527 336H385v24l142-9z"/>
+ </g>
+ <path fill="#253e71" d="M310 314 Q378 384 130 532H-60Q293 394 310 314"/>
+ <path fill="url(#rim)" d="M330 308Q445 387 175 526H96Q389 390 330 308"/>
+ <path fill="#f24d19" d="M346 315Q450 390 229 525H197Q432 389 346 315"/>
+ <path fill="#fff6d8" d="m248 396 21 1-29 29-27-1zm-61 50 30 2-62 48-47-1zm-96 66 46 3-30 12H56z"/>
+ <path fill="#4466a0" d="M298 318Q307 387-6 501l-10-22Q260 387 298 318"/>
+ <g transform="translate(256 244) rotate(-6.5) skewX(-12) scale(2.29) translate(-82.5 -52)" stroke-linejoin="round" stroke-linecap="round">
+   <g stroke="#08142e" stroke-width="13" fill="#08142e">
+     <use xlink:href="#gr" y="10"/><use xlink:href="#gr" y="5"/><use xlink:href="#gr"/>
+   </g>
+   <g transform="translate(0 9)" stroke="#08142e" stroke-width="4">
+     <use xlink:href="#g" fill="#247fcd"/><use xlink:href="#r" fill="#b1331c"/>
+   </g>
+   <g transform="translate(0 4)" stroke="#08142e" stroke-width="3">
+     <use xlink:href="#g" fill="#66baff"/><use xlink:href="#r" fill="#fb6326"/>
+   </g>
+   <use xlink:href="#g" fill="url(#milk)" stroke="#0e1a36" stroke-width="2.3"/>
+   <use xlink:href="#r" fill="url(#gold)" stroke="#0e1a36" stroke-width="2.3"/>
+   <path d="M89 9V5h50l5 4zm-70 0 4-4h34l4 4z" fill="#fffed0"/>
+   <path d="m52 -10 3.5 10.5L67 4 55.5 7.5 52 18 48.5 7.5 37 4l11.5-3.5z" fill="white"/>
+ </g>
+</svg>

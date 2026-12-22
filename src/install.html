@@ -1,0 +1,15 @@
+<dialog id="installSheet" aria-labelledby="installTitle">
+  <div class="installCard">
+    <button type="button" id="installClose" aria-label="Close install guide">×</button>
+    <img src="/app-icons/icon-192.png" alt="" width="68" height="68">
+    <h2 id="installTitle">Install Gully Rush</h2>
+    <p id="installIntro">Launch straight into the garage from your home screen.</p>
+    <ol id="installInstructions"></ol>
+    <button type="button" id="installConfirm" hidden>Install now</button>
+    <div class="installOffline">
+      <strong role="status" id="installStatus">Saving tracks for offline play…</strong>
+      <p>Open the app online once and wait for the ready message. Race solo offline. Live multiplayer, leaderboards and cloud saves need internet.</p>
+      <button type="button" id="offlineRetry" hidden>Retry offline save</button>
+    </div>
+  </div>
+</dialog>

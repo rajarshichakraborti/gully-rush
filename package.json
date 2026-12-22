@@ -1,0 +1,11 @@
+{
+  "name": "gully-rush-signaling",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "11.1.15"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/quick-play.cjs"
+  }
+}

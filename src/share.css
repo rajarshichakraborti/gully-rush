@@ -1,0 +1,56 @@
+.rushShare{
+ width:min(552px,94vw);max-width:none;margin:auto;padding:clamp(12px,2.4vw,22px);
+ max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+ background:linear-gradient(154deg,#38547f,#192f50 85%);border:3px solid var(--ink);
+ border-radius:24px;box-shadow:inset 0 3px #7891b4,0 5px var(--ink),0 18px 60px #09152888;color:white;
+}
+.rushShare::backdrop{background:#07162ad6}
+.rushShare header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px}
+.rushShare h2{font-size:clamp(20px,6.1vw,31px);color:#ffdd53;letter-spacing:-.035em;text-shadow:0 3px var(--ink);text-transform:uppercase;font-style:italic;margin:0}
+.rushShare .square{width:38px;font-size:23px;flex-shrink:0}
+.rushShare canvas{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:15px}
+.rushShare p{text-align:center;line-height:1.32}
+.rushShare .rs-summary{font-size:clamp(14px,3.6vw,17px);margin:12px 0 15px;letter-spacing:-.025em}
+.rushShare .rs-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.rushShare .rs-actions :is(a,button){display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:13px;border-width:3px;font-size:clamp(14px,4.1vw,18px);padding:4px;text-decoration:none;font-weight:950}
+.rushShare .rs-actions a:hover{filter:brightness(1.1)}
+.rushShare .rs-actions a:active{translate:0 3px}
+.rushShare .rs-actions :focus-visible{outline:2px solid white;outline-offset:2px}
+.rushShare .rs-actions .rs-native{grid-column:1/-1;min-height:38px}
+.rushShare .rs-actions .rs-chat{color:#ddfff3;background:linear-gradient(#188465,#0d5848);text-shadow:0 2px #00392d}
+.rushShare:not(.rushHighlight) .rs-actions .rs-copy,.rushShare:not(.rushHighlight) .rs-actions .rs-save{min-height:40px;font-size:15px}
+.rushShare .rs-status{font-size:14px;font-weight:600;margin:15px 0 1px;color:#d1e6ff}
+.rushShare input{background:#f1f6ff;color:var(--ink);border:none;border-radius:8px;padding:8px;font-size:16px;width:100%;margin-top:7px;user-select:text;-webkit-user-select:text}
+@media(max-height:540px) and (min-width:620px){
+ .rushShare[open]{width:min(96vw,880px);display:grid;grid-template-columns:46% 1fr;gap:7px 16px;padding:14px}
+ .rushShare header{grid-column:1/-1;margin-bottom:5px}
+ .rushShare canvas{grid-row:2/6;align-self:center}
+ .rushShare .rs-actions{margin:0;gap:10px}
+ .rushShare .rs-summary{margin:0 0 4px}
+ .rushShare .rs-status{margin-top:6px;font-size:13px}
+}
+.rushHighlight .clipStage{position:fixed;left:-1800px;top:0;pointer-events:none;visibility:hidden}
+.rushHighlight .clipStage canvas{width:720px;height:720px;border:0}
+.rushHighlight.rs-vertical .clipStage canvas{height:1280px}
+.rushHighlight[open]{width:min(472px,94vw);padding:clamp(10px,2vh,20px)}
+.rushHighlight header{margin-bottom:11px}
+.rushHighlight .rs-aspect{display:flex;align-items:center;gap:5px;max-width:360px;margin:0 auto 10px;background:#0e2142;border-radius:13px;padding:4px;box-shadow:inset 0 2px 2px #07142d}
+.rushHighlight .rs-aspect button{flex:1;min-height:34px;padding:3px 8px;font-size:clamp(13px,3.8vw,16px);border-radius:10px;color:#cbdffe}
+.rushHighlight .rs-aspect [aria-pressed=true]{color:#14264a;background:linear-gradient(#fff39b,#ffbe28);box-shadow:inset 0 2px #fff6c8,0 2px #ad5d11}
+.rushHighlight :is(video,canvas[aria-label]){display:block;width:min(100%,55vh);width:min(100%,max(160px,94dvh - 246px));aspect-ratio:1;margin:auto;object-fit:contain;background:#13254a;border:2px solid var(--ink);border-radius:15px}
+.rushHighlight.rs-vertical :is(video,canvas[aria-label]){width:min(100%,31vh);width:min(100%,max(124px,(94dvh - 246px)*.5625));aspect-ratio:9/16}
+.rushHighlight .rs-status{margin:9px 0 0}
+.rushHighlight .rs-actions{margin-top:12px;gap:9px}
+.rushHighlight .rs-actions:has(.shareClip[hidden]) button{grid-column:1/-1}
+.rushHighlight button:disabled{opacity:.65}
+@media(max-height:590px) and (min-aspect-ratio:4/3){
+ .rushHighlight[open]{display:grid;grid-template-columns:min(42%,71vh) 1fr;max-width:780px;width:94vw;padding:11px;gap:7px 15px;align-content:center}
+ .rushHighlight[open].rs-vertical{grid-template-columns:min(36%,47vh) 1fr;max-width:600px}
+ .rushHighlight header{margin:0;grid-column:2}
+ .rushHighlight .rs-aspect{margin:0;grid-column:2;align-self:center}
+ .rushHighlight :is(video,canvas[aria-label]),.rushHighlight.rs-vertical :is(video,canvas[aria-label]){width:100%;grid-column:1;grid-row:1/5;align-self:center}
+ .rushHighlight .rs-actions{margin:0 0 4px;align-self:center}
+ .rushHighlight h2{font-size:clamp(18px,4vw,27px)}
+ .rushHighlight .rs-status{align-self:center;margin:0}
+ .rushHighlight .rs-actions button{font-size:clamp(12px,2.8vw,17px)}
+}

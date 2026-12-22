@@ -1,0 +1,57 @@
+#multi{border-radius:.7em;transform:skew(-5deg);font-size:clamp(15px,2.33vh,26px);height:3.23em;padding:0 .8em;gap:.44em}
+#multi svg{width:1.56em;color:#93f4ff}
+#multi:focus-visible,.driver select:focus-visible,#choices button:focus-visible,.timeShare:focus-visible{outline:3px solid #8efaff;outline-offset:3px}
+#duelDelta{position:absolute;bottom:6.7%;left:50%;transform:translateX(-50%) skew(-5deg);background:#12203ee6;color:#85fff6;padding:.42em .75em;font-size:clamp(15px,2.3vh,24px);white-space:nowrap;border:2px solid #57e2ef;border-radius:12px;box-shadow:0 3px #101c3e;font-variant-numeric:tabular-nums}
+#duelDelta.behind{color:#ffe771;border-color:#ffc329}
+#info .courseLine{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 14px;background:#0d1b3577;border-radius:15px;font-size:15px}
+.courseLine svg{width:95px;height:58px}
+#info .driver{display:flex;align-items:center;justify-content:space-between;margin:12px auto;gap:6px}
+.driver select,#roomLink{background:#122240;color:#fff;font-weight:800;font-size:16px;border-radius:12px;border:2px solid #698cbd;min-height:42px;max-width:70%;padding:5px 9px}
+#roomLink{width:99%;max-width:none;font-weight:600;user-select:all;touch-action:auto}
+#roomState{color:#95fff3;font-weight:900}
+#choices button:disabled{opacity:.6;cursor:default}
+#choices button{padding:.35em .88em}
+#info .controlsList{font-size:14px;text-align:left}
+.controlsList b{color:#75ffea}
+#info .timeShare{display:flex;justify-content:space-between;width:100%;text-align:left;padding:.8em .55em;gap:.6em;border-bottom:1px solid #83b4e644;line-height:1.2;font-weight:700}
+.timeShare small{display:block;color:#c2d7f4}
+.timeShare strong{color:#ffdf43;font-variant-numeric:tabular-nums;white-space:nowrap}
+.timeShare:hover{background:#152441;border-radius:8px}
+#game[data-mode=over] #info .row{padding:6px 1px}
+#game[data-mode=over] #choices{margin-top:16px}
+#game[data-mode=over] #choices button{font-size:16px;height:44px}
+#game[data-mode=over] #choices button:nth-child(2){color:#88fffa}
+#game[data-mode=over] h1{margin-bottom:5px}
+@media(max-width:735px){
+ #launch{gap:2.6vw}
+ #play{width:40vw;max-width:6.1em}
+ #multi{font-size:clamp(12px,3.6vw,18px);height:3.49em;padding:0 .64em}
+ #multi svg{width:1.38em}
+ #choices button{font-size:16px}
+ .courseLine svg{width:74px;height:43px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #multi{height:8.7vh;font-size:max(12px,3vh)}
+ #duelDelta{bottom:19%;font-size:12px}
+}
+@media(any-pointer:coarse),(pointer:coarse),(max-width:750px),(max-width:960px) and (max-height:510px){
+ #duelDelta{bottom:calc(var(--bottom) + clamp(52px,14vw,76px) + 76px);font-size:13px}
+}
+#info .duelStanding{font-size:clamp(19px,3vh,30px);margin:14px auto 6px;color:#ffe353;font-weight:900;font-variant-numeric:tabular-nums}
+#info #partyStatus{color:#9dffed;font-size:15px}
+#info .row.mine{color:#ffe353}
+#info #partyGrid{font-weight:800;overflow-wrap:anywhere}
+
+/* Keep the IP notice and all multiplayer choices together, including on phones. */
+#info .quickDuel{background:linear-gradient(140deg,#114e61,#132846 76%);padding:12px 14px;border:1px solid #57ddda82;border-radius:14px;text-align:left}
+#info .quickDuel strong{color:#8dfff1;font-size:18px;font-weight:900;line-height:1.15}
+#info .quickDuel p{font-size:14px;line-height:1.3;margin:6px 0 0}
+#info .quickDuel .quickPrivacy{font-size:13px;color:#ffebb5}
+#info .duelTrack{font-size:13px;margin-top:9px;color:#caeafa;line-height:1.25}
+#info .quickDuel+.courseLine{margin-top:8px}
+#info .quickDuel.looking{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+#info .quickDuel.looking p{grid-column:1/-1}
+#info #matchTime{font-variant-numeric:tabular-nums;color:#ffdb52;font-size:24px;font-weight:900}
+#modal:has(.quickDuel) #choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#modal:has(.quickDuel) #choices button{width:100%;min-width:0;font-size:clamp(13px,3.6vw,17px);min-height:43px;height:auto;padding:6px 3px;line-height:1.12;white-space:normal}
+@media(max-height:480px){#modal:has(.quickDuel){padding-top:12px;padding-bottom:12px}#info .quickDuel{padding:8px 10px}#modal:has(.quickDuel) #choices{gap:7px}#modal:has(.quickDuel) #choices button{min-height:36px;font-size:14px}}

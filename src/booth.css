@@ -1,0 +1,106 @@
+/* A pocket-sized sampler with the same bold controls as the garage. */
+dialog.voiceBooth{
+ --pad:clamp(12px,3.7vw,21px);--space:clamp(9px,1.8vh,14px);
+ width:min(584px,95vw);max-width:95vw;max-height:94vh;
+ max-height:min(94dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 14px));
+ overflow:hidden;touch-action:pan-y;padding:0;
+ color:white;font:800 15px/1.24 "Avenir Next",system-ui,sans-serif;
+ border:3px solid #0b1732;border-radius:24px;
+ background:linear-gradient(150deg,#395a90,#233f67 48%,#17294a);
+ box-shadow:inset 0 2px #fff6,0 4px 0 #0c1a39,0 16px 44px #09162d99
+}
+dialog.voiceBooth[open]{display:flex;flex-direction:column}
+.voiceBooth::backdrop{background:#071632bf;backdrop-filter:blur(4px)}
+.voiceBooth :is(h2,h3,p){margin:0}
+.voiceBooth :is(button,select,summary,input){touch-action:manipulation;min-width:0;cursor:pointer}
+.voiceBooth :is(button,select,summary,input):focus-visible{outline:3px solid #92ffff;outline-offset:2px}
+.voiceBooth button:disabled,.voiceBooth select:disabled{opacity:.58;filter:none;cursor:default}
+.voiceBooth :is(header,footer),.vb-top,.vb-actions,.vb-tabs,.vb-top label,.voiceBooth h2{
+ display:flex;align-items:center;justify-content:space-between;gap:9px
+}
+.voiceBooth :is(header,footer){padding:var(--space) var(--pad);flex:none}
+.voiceBooth h2{font-weight:950;font-style:italic;font-size:clamp(22px,5.6vw,28px);letter-spacing:-.04em;text-transform:uppercase;text-shadow:0 3px #08183b}
+.voiceBooth h2 svg{color:#76f2ff;filter:drop-shadow(0 2px 0 #10213e);width:1.2em;height:1.2em}
+.voiceBooth .vb-close{width:37px;font-size:25px;border:2px solid #111e38}
+.vb-tabs{margin:0 var(--pad);background:#0e2141;border-radius:15px;gap:4px;padding:4px;box-shadow:0 1px #cdefff55;flex:none}
+.vb-tabs button{flex:1;min-height:39px;border-radius:11px;font-size:clamp(13px,3.8vw,16px)}
+.vb-tabs [data-source=off]{flex:.57}
+.vb-tabs [data-source=host]{flex:1.26}
+@media(max-width:485px){.vb-tabs:has([data-source=host]) button{font-size:clamp(11px,3.23vw,14px);padding:3px 1px;line-height:1.15}}
+.vb-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:var(--space) var(--pad);scrollbar-width:thin;touch-action:pan-y}
+.vb-on{display:grid;gap:var(--space)}
+.vb-top label{gap:7px;font-size:14px;min-width:0;color:#d9eeff}
+.vb-top label:first-child{flex:1}
+.vb-top select{width:0;flex:1;min-height:40px;max-width:275px;padding:7px 10px;background:#112545;color:#fff;border:2px solid #0a1a36;border-radius:10px;font:inherit}
+.vb-top .vb-auto{cursor:pointer;flex:none}
+.vb-top input{margin:0;width:20px;height:20px;accent-color:#ffca19}
+.vb-slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.vb-slots button,.vb-actions button{
+ position:relative;border:2px solid #102344;border-radius:12px;gap:6px;
+ background:linear-gradient(#44689a,#25416a);box-shadow:inset 0 1px #d9efff66,0 2px #0b1e3a
+}
+.vb-slots button{padding:9px 0 8px;font-size:clamp(11px,2.6vw,13px);letter-spacing:-.02em;flex-direction:column;line-height:1.05}
+.vb-slots svg{color:#78ecff;width:23px;height:23px}
+.vb-slots b{position:absolute;right:-3px;top:-4px;border:2px solid #0d1d37;background:#75ffbf;color:#0c1f3c;border-radius:50%;width:20px;height:20px;line-height:16px}
+.vb-tabs button[aria-pressed=true],.vb-slots button[aria-pressed=true]{
+ background:linear-gradient(#fff389,#ffdc36 48%,#ffc018 51%,#ffad09);color:#0f203e;
+ text-shadow:0 1px #fff6bf;box-shadow:inset 0 2px #fffbb4,inset 0 -3px #df850c,0 2px #091e3d
+}
+.vb-slots [aria-pressed=true] svg{color:#122746}
+.vb-hero{
+ position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;isolation:isolate;
+ border:2px solid #0b1937;box-shadow:inset 0 1px #9cecff55,0 2px #0a1939;border-radius:15px;
+ background:radial-gradient(ellipse at 110% -10%,#26788eaa,transparent 72%),linear-gradient(155deg,#092241,#112040 55%,#323169);
+ overflow:hidden;padding:16px 17px 26px;min-height:135px
+}
+.vb-hero small{color:#80f8ff;font-size:clamp(10px,2.9vw,13px);text-transform:uppercase;letter-spacing:.045em}
+.vb-hero h3{font-weight:1000;font-size:clamp(22px,5.8vw,30px);letter-spacing:-.04em;font-style:italic;text-wrap:balance;text-shadow:0 3px #0c1c3c;line-height:1.06;margin:6px 0 7px}
+.vb-hero p{font-size:clamp(13px,3.5vw,15px);font-weight:700;color:#ffdf6d}
+.vb-preview{
+ width:clamp(50px,14vw,67px);aspect-ratio:1;flex:none;border-radius:50%;border:3px solid #122343;
+ color:#0f2345;background:linear-gradient(#caffff,#63edff 47%,#39d8ef 51%,#14aacb);
+ box-shadow:0 0 0 2px #90fdff,0 0 30px #62eaff66,inset 0 -3px #0b85b3
+}
+.vb-preview svg{fill:currentColor;width:51%;height:51%}
+.vb-wave{position:absolute;z-index:-1;width:104%;height:55px;color:#48eeff;opacity:.38;bottom:-29px;left:-2%;pointer-events:none}
+.vb-hero.vb-live{background:linear-gradient(137deg,#352445,#971e43)}
+.vb-live .vb-wave{color:#ffc390;opacity:.85}
+@media(prefers-reduced-motion:no-preference){.vb-live .vb-wave{animation:vb-meter .5s ease-in-out infinite alternate}}
+@keyframes vb-meter{to{transform:scaleY(1.8)}}
+.vb-actions button{min-height:43px;flex:1;font-size:15px;padding:7px}
+.vb-actions .vb-record,.vb-actions .vb-delete:not([hidden]):first-child{
+ background:linear-gradient(#ff704b,#e4423b 48%,#d62d41 51%,#ab1936);flex:1.2
+}
+.vb-actions .vb-delete{color:#ffdfbd}
+.voiceBooth .vb-note,.vb-privacy,.vb-off,.voiceBooth details{font-size:14px;line-height:1.32;color:#d2e7ff}
+.vb-note.vb-error{color:#ffdc9b}
+.vb-privacy,.voiceBooth details p{font-weight:600;font-size:13px;line-height:1.36}
+.vb-privacy{margin-top:-6px!important}
+.voiceBooth details{margin-top:var(--space);padding:10px 12px;background:#0f2343;border-radius:11px}
+.voiceBooth summary{color:#88f3ff;font-weight:900}
+.voiceBooth details p{padding-top:7px}
+.voiceBooth footer{background:#102342;border-top:1px solid #536c91;padding-bottom:calc(var(--space) + 4px)}
+.voiceBooth footer span{color:#ffdd69;font-size:clamp(12px,3.5vw,16px);font-weight:900}
+.voiceBooth .vb-done{flex:none;font-size:clamp(17px,4.8vw,22px);border-width:3px;min-height:45px;padding-inline:1em}
+@media(max-width:485px){
+ .vb-slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .vb-slots button{flex-direction:row;min-height:43px;font-size:clamp(11px,2.95vw,13px);gap:4px}
+ .vb-slots button svg{width:1.5em;height:1.5em}
+ .vb-hero{padding:13px 12px 23px}
+ .vb-top label{font-size:13px}
+ .vb-actions button{font-size:clamp(12px,3.6vw,15px);gap:4px}
+}
+@media(max-height:600px){
+ dialog.voiceBooth{--space:8px;border-radius:16px}
+ .voiceBooth header{display:contents}
+ .voiceBooth h2{display:none}
+ .voiceBooth .vb-close{position:absolute;top:7px;right:9px;height:32px;width:34px}
+ .vb-tabs{margin-top:6px;margin-right:53px}
+ .vb-tabs button{min-height:31px}
+ .vb-slots button{padding:6px;flex-direction:row}
+ .vb-slots button svg{width:18px;height:18px}
+ .vb-hero{min-height:95px;padding-block:9px 13px}
+ .vb-hero h3{font-size:22px}
+ .voiceBooth .vb-done{min-height:35px}
+ .voiceBooth footer{padding-block:5px 8px}
+}

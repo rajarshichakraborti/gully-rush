@@ -1,0 +1,7 @@
+#finishFilm{position:absolute;inset:0;z-index:5;cursor:pointer;overflow:hidden;touch-action:manipulation;background:linear-gradient(0deg,#04091cda 0%,#04091c00 38%);border-block:clamp(12px,5vh,68px) solid #050919}
+#finishFilm:not([hidden])~:is(#hud,#actions){visibility:hidden}
+.photoFinish{position:absolute;left:max(env(safe-area-inset-left),5%);bottom:6%;max-width:64%;color:white;text-shadow:0 .12em .38em #031131;font-weight:900;line-height:1.16;border-left:.32em solid #ffcf26;padding-left:.85em}
+#finishCity{color:#ffda32;display:block;letter-spacing:.1em;text-transform:uppercase;font-size:clamp(10px,1.95vmin,21px)}
+#finishClock{font:italic 950 clamp(32px,9vmin,104px)/1.1 "Avenir Next",sans-serif;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+#finishStreet{display:block;font-size:clamp(12px,2.2vmin,20px);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#finishSkip{position:absolute;right:max(env(safe-area-inset-right),4%);top:5%;border:1px solid #ffffff75;border-radius:99px;color:white;font-size:clamp(14px,2vmin,21px);font-weight:800;padding:.65em 1.15em;background:#071934d9}

@@ -1,0 +1,59 @@
+/* Keep garage controls in one row, including narrow portrait displays. */
+#menu #launch{
+  display:grid;grid-template-columns:1.14fr .9fr 1.08fr;
+  width:min(92vw,84vh,740px);gap:clamp(6px,1.7vh,17px);
+  --launch-unit:min(2.42vw,2.2vh,19px)
+}
+#menu #launch button{
+  min-width:0;width:auto;max-width:none;min-height:0;height:clamp(49px,8.55vh,84px);
+  padding:0 .1em;white-space:nowrap;border-radius:clamp(10px,1.95vh,19px);
+}
+#menu #launch .speed{display:none}
+#menu #play{font-size:calc(1.58 * var(--launch-unit))}
+#menu #play strong{display:flex;justify-content:center;align-items:center;font-weight:1000;gap:.21em;line-height:1.05}
+#menu #play #raceClimate{display:block;text-align:center;line-height:1.26;font-size:max(9px,.424em);text-transform:uppercase;letter-spacing:.07em;color:#45320c;text-shadow:none}
+#menu #multi{font-size:calc(1.06 * var(--launch-unit));gap:.3em}
+#menu #multi svg{width:1.34em}
+#quickPlay{
+  color:#09233f;transform:skew(-5deg);
+  background:linear-gradient(#acfff7,#4dfff4 48%,#27e7f2 49%,#33c8ff);
+  box-shadow:inset 0 3px 0 #efffff,inset 0 -4px 0 #0599d6,0 4px 0 #13203b,0 7px 10px #15213a55;
+  text-shadow:0 1px 0 #a9ffff;
+}
+#quickPlay span{display:grid;gap:.14em;justify-items:center;font-size:calc(1.25 * var(--launch-unit))}
+#quickPlay strong{display:flex;align-items:center;gap:.18em;letter-spacing:-.03em}
+#quickPlay svg{width:.78em;height:1em}
+#quickHint{color:#12334b;font:900 max(9px,calc(.73 * var(--launch-unit)))/1 system-ui;letter-spacing:.025em}
+#quickPlay:focus-visible{outline:3px solid #fff}
+@media(max-width:620px){
+  #menu #launch{width:min(94vw,86vh);gap:1.65vw;--launch-unit:min(2.76vw,2.45vh)}
+  #menu #multi svg{display:none}
+  #menu #multi{letter-spacing:-.035em}
+  #menu #launch button{border-width:3px;height:clamp(46px,7.3vh,64px)}
+  #quickHint{letter-spacing:0}
+}
+@media(max-height:560px) and (orientation:landscape){
+  #menu #launch{width:min(85vw,116vh);--launch-unit:min(2.2vw,3.1vh);gap:2.25vh}
+  #menu #launch button{height:clamp(38px,10vh,56px);border-width:2px}
+  #menu #multi svg{display:none}
+  #quickPlay span{gap:.05em}
+  #quickHint{font-size:max(8px,2.2vh)}
+}
+
+/* The timing chip must never sit on top of a driver's speedometer.
+   The windshield shares its measured wheel and gauge clearance on resize. */
+#windshield:not([hidden]) ~ #hud #duelDelta{
+  bottom:calc(var(--driver-clearance,23vh) + 8px);
+  color:#deeee8;background:linear-gradient(170deg,#293132ed,#101416eb);
+  border:1px solid #d6dfeb59;border-radius:7px;box-shadow:0 3px 7px #06090e59;
+  padding:.38em .72em;font:750 clamp(12px,1.85vh,19px)/1.16 system-ui;
+  font-variant-numeric:tabular-nums;letter-spacing:.015em;transform:translateX(-50%);
+}
+#windshield:not([hidden]) ~ #hud #duelDelta.behind{color:#f7ca89;border-color:#ddae795e}
+@media(min-width:901px) and (min-aspect-ratio:1/1){
+  #windshield:not([hidden]) ~ #hud #duelDelta{
+    left:auto;right:max(var(--side),env(safe-area-inset-right));
+    top:calc(var(--top) + clamp(42px,6.5vh,65px) + 13px);bottom:auto;transform:none;
+    max-width:26vw;white-space:normal;text-align:right
+  }
+}

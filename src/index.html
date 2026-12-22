@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; media-src blob:; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Gully Rush · V1000 · Street League</title>
+<meta name="theme-color" content="#172744">
+<meta name="description" content="Beat today’s 60-second challenge, race your friends or take on four city bosses across 30 Indian tracks. Play instantly.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="routes.css">
+<link rel="stylesheet" href="duel.css">
+<link rel="stylesheet" href="share.css">
+<link rel="stylesheet" href="couch.css">
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="tour.css">
+<link rel="stylesheet" href="streets.css">
+<link rel="stylesheet" href="season.css">
+<link rel="stylesheet" href="booth.css">
+<link rel="stylesheet" href="challenge.css">
+<link rel="stylesheet" href="install.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="finish.css">
+<link rel="stylesheet" href="quick.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/app-icons/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="application-name" content="Gully Rush">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gully Rush">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<div id="boot" role="status">
+ <img src="logo.svg" alt="Gully Rush" width="805" height="180">
+ <div class="bootTrack" aria-hidden="true"></div>
+ <p id="bootStatus">Loading the garage…</p>
+ <a id="bootRetry" href="">Reload game</a>
+ <noscript>Enable JavaScript to race in Gully Rush. Try the 60-second challenge in <a href="/blr/">Bengaluru on a Splendor</a> or <a href="/kol/">Kolkata in an auto</a>.</noscript>
+</div>
+<script src="boot.js"></script>
+<svg class="defs" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="trophy" viewBox="0 0 40 40"><g stroke="#66380d" stroke-width="2" stroke-linejoin="round"><path fill="#ffc01c" d="M9 6H1Q1 22 14 22V18Q6 17 6 10H10M31 6H39Q39 22 26 22V18Q34 17 34 10H30"/><path fill="#ffbc12" d="M8 3h24q0 18-9 22v5l6 3v3H11v-3l6-3v-5Q8 21 8 3Z"/><path d="M8 3h24v4H8Z" fill="#ffeb63"/></g><path fill="#fff5a4" d="M12 8h4l1 12-3-3Zm8 1 2 4h5l-4 3 1 5-4-3-4 3 1-5-4-3h5z"/><path d="M10 35h20v4H10Z" fill="#e5820e"/></symbol>
+<symbol id="audio" viewBox="0 0 32 32"><path fill="currentColor" d="M3 12h5l8-7v22l-8-7H3z"/><path stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" d="M20 11q5 5 0 10M24 6q10 10 0 20"/></symbol>
+<symbol id="mute" viewBox="0 0 32 32"><path fill="currentColor" d="M3 12h5l8-7v22l-8-7H3z"/><path stroke="currentColor" fill="none" stroke-width="3.2" stroke-linecap="round" d="m20 12 8 8m0-8-8 8"/></symbol>
+<symbol id="coin" viewBox="0 0 40 40"><circle cx="20" cy="21" r="18" fill="#e17c09" stroke="#6b3b12" stroke-width="2"/><circle cx="20" cy="19" r="17" fill="#ffcb02" stroke="#fff47a" stroke-width="2.8"/><circle cx="20" cy="19" r="13" fill="#ffb014" stroke="#e88100" stroke-width="1.7"/><path fill="#fff18a" d="M13 9h16l-2 3h-4l1 2h5l-2 3h-3q-1 5-6 5l7 7h-5l-7-7v-3h4q3 0 3-2h-7l2-3h5l-2-2h-5z"/></symbol>
+<symbol id="pin" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M16 31S4 19 4 13a12 12 0 0 1 24 0c0 6-12 18-12 18Zm0-13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></symbol>
+<symbol id="exit" viewBox="0 0 32 32"><path stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M7 7L25 25M7 25L25 7"/></symbol>
+<symbol id="pause" viewBox="0 0 32 32"><path fill="currentColor" d="M6 5h7v22H6zm13 0h7v22h-7z"/></symbol>
+<symbol id="lightning" viewBox="0 0 32 32"><path fill="currentColor" d="M14 1 3 18h10l-2 14L29 11H18l5-10Z"/></symbol>
+</defs></svg>
+<main id="game" data-mode="menu">
+<canvas id="world" aria-label="Gully Rush street race. Steer left and right. Hold W for top speed. Brake with S while steering to drift. Use Space for Nitro, F to hit a rival and Up to jump."></canvas>
+<canvas id="glworld" aria-hidden="true" hidden></canvas>
+<canvas id="windshield" aria-hidden="true" hidden></canvas>
+<div id="menu">
+<div id="homeTools" class="top-left">
+<button id="records" class="panel" aria-label="Daily 60 challenge" title="Race today’s 60-second challenge"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="20" r="12.5" fill="#18284a" stroke="#ffdd4b" stroke-width="3.2"/><path stroke="#fff4a1" stroke-width="3" fill="none" stroke-linecap="round" d="M15 2h6m-3 1v3M28 9l2-2M18 20l6-6"/><circle cx="18" cy="20" fill="#fff4a1" r="2.7"/><path stroke="#76fff8" fill="none" stroke-linecap="round" stroke-width="3" d="M18 11a9 9 0 0 0-9 9"/></svg><span><small id="bestTitle">DAILY 60</small><strong id="best">Beat 1:00</strong></span></button>
+<button type="button" data-game-install aria-label="Install Gully Rush" title="Install Gully Rush"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Install</span></button>
+</div>
+<section id="branding">
+<img src="logo.svg" alt="Gully Rush" draggable="false" id="logo">
+<div class="cities" aria-label="Choose a city">
+<button data-city="-1" aria-label="Previous city"><i></i></button>
+<button id="cityName" aria-label="Choose city and track" title="Choose city and track"><svg><use href="#pin"/></svg><span><b id="city">Bengaluru</b><small id="track"></small></span><b class="tracksLabel">Tracks <span>▾</span></b></button>
+<button data-city="1" aria-label="Next city"><i></i></button>
+</div>
+</section>
+<nav id="tour" aria-label="Race modes and upgrades">
+<button id="streets" aria-label="Street League" title="Five arcade races and four city bosses"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M19 1 3 19h11l-2 12 17-20H18z"/><path d="M2 6h9m11 19h8" stroke="currentColor" stroke-width="2.5"/></svg><span>Street<span class="longLabel"> League</span></span></button>
+<button id="career"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 2v20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M5 3h16l-4 5 4 5H5z" fill="currentColor"/></svg>Career</button>
+<button id="workshop"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2a7 7 0 0 0-3 8L2 18a3 3 0 0 0 4 4l8-8a7 7 0 0 0 8-8l-5 4-3-1-1-3 4-5Z"/></svg>Workshop</button>
+<button id="compete"><svg aria-hidden="true"><use href="#trophy"/></svg>Compete</button>
+</nav>
+<div id="bottom">
+<div class="garage" role="group" aria-label="Choose your vehicle">
+<button data-ride="bike" aria-label="Choose a bike" aria-haspopup="dialog" aria-pressed="false"><canvas aria-hidden="true"></canvas><span id="bikeName">Bike</span><b class="bikesArrow">▾</b></button>
+<button data-ride="scooter" aria-label="Scooter" aria-pressed="false"><canvas aria-hidden="true"></canvas><span>Scooter</span></button>
+<button data-ride="auto" aria-label="Auto" aria-pressed="true"><canvas aria-hidden="true"></canvas><span>Auto</span></button>
+<button data-ride="car" aria-label="Stunt taxi" aria-pressed="false"><canvas aria-hidden="true"></canvas><span>Stunt taxi</span></button>
+<button data-ride="erickshaw" aria-label="E-rickshaw" aria-pressed="false"><canvas aria-hidden="true"></canvas><span>E-rickshaw</span></button>
+<button data-ride="bus" aria-label="Bus" aria-pressed="false"><canvas aria-hidden="true"></canvas><span>Bus</span></button>
+</div>
+<div id="launch">
+<button id="quickPlay" class="secondary" aria-label="Quick Play" aria-describedby="quickHint"><span><strong><svg viewBox="0 0 16 20" aria-hidden="true"><path fill="currentColor" d="M8 0h7L9 8h6L3 20l3-9H1z"/></svg>Quick Play</strong><small id="quickHint">Daily sprints</small></span></button>
+<button class="primary" id="play" aria-label="Race" aria-describedby="raceClimate"><span><strong><i></i>Race</strong><small id="raceClimate">Monsoon</small></span></button>
+<button class="secondary" id="multi" title="Race a friend"><svg viewBox="0 0 40 32" aria-hidden="true"><g fill="currentColor"><circle cx="13" cy="8" r="6"/><circle cx="29" cy="10" r="5"/><path d="M1 29v-4c0-12 24-12 24 0v4zm26 0q.8-7-3-11 14-3 14 8v3z"/></g></svg> Multiplayer</button>
+</div>
+</div>
+</div>
+<section id="gridFilm" aria-label="Starting grid" hidden>
+  <div id="gridBill" role="status">
+    <div id="gridEvent"></div>
+    <strong id="gridCity"></strong>
+    <div id="gridRoute"></div>
+    <div id="gridSpec"></div>
+  </div>
+  <div id="gridLights" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button type="button" id="gridSkip" aria-label="Skip intro" aria-keyshortcuts="Enter Space">Skip
+    <svg viewBox="0 0 22 20" aria-hidden="true"><path fill="currentColor" d="M2 4v12l8-6zm9 0v12l8-6z"/></svg>
+  </button>
+</section>
+<section id="finishFilm" aria-label="Finish replay" hidden>
+  <div class="photoFinish" role="status"><span id="finishCity"></span><strong id="finishClock"></strong><small id="finishStreet"></small></div>
+  <button type="button" id="finishSkip" aria-keyshortcuts="Enter Space Escape">Results ›</button>
+</section>
+<div id="hud" hidden>
+<div id="circuitBar" hidden>
+<div id="mini"></div><div><div id="timer">0:00.00</div><small id="remaining"></small><span id="penalty" hidden></span></div>
+</div>
+<div class="runStats top-left panel"><div><span id="score">0</span><small id="meters">0 m</small></div><div><svg><use href="#coin"/></svg><strong id="count">0</strong></div>
+<div id="driftReadout" hidden></div>
+<div id="ability" title="Rampage"><svg><use href="#lightning"/></svg><div class="meter"><div></div></div><span id="powerNum"></span></div></div>
+
+<div id="localCall" role="status" hidden></div><div id="duelDelta" hidden></div><div id="notice" aria-live="polite"></div>
+<div id="jumpWarn">Jump!</div>
+<div id="bonus"></div>
+<div id="controls"><button data-act="-1" aria-label="Move left"><i></i></button><button data-act="1" aria-label="Move right"><i></i></button><button id="brake" data-act="brake">Brake</button><button id="gas" data-act="gas" aria-label="Full throttle" title="Hold for full throttle · W">Gas</button><button data-act="jump">Jump</button></div>
+<button id="nitro" aria-label="Nitro boost" title="Nitro · N or Shift" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 6h8l8 12-8 12H7l8-12zm12 0h8l8 12-8 12h-8l8-12z" fill="currentColor"/></svg><span id="nitroText">Nitro</span><kbd>N</kbd></button>
+<button id="strike" aria-label="Hit rival" aria-keyshortcuts="F" title="Hit a nearby rival · F"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="m2 8 10 3 3-9 4 9 11-5-5 11 6 6-10-1-2 9-6-8-10 4 5-10z"/></svg>Hit<kbd>F</kbd></button>
+<button id="honk" aria-label="Honk horn" title="Honk · H"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M3 13h7l12-8v22l-12-8H3zM25 13l5-4 1 3-6 3zm0 3h6v3h-6zm0 4 6 3-1 3-5-4z"/></svg></button>
+</div>
+<div id="actions">
+<button class="square" id="booth" title="Voice Booth" aria-label="Voice Booth"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="1.5" rx="4" width="8" height="13" fill="currentColor"/><path d="M5 10a7 7 0 0 0 14 0M12 18v4m-4 0h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Voice</span></button>
+<button class="square" id="driver" title="Best times, cloud saves and privacy" aria-label="Driver profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 13C2 6 6 2 12 2s10 4 10 11v4l-5 5H7l-5-5zM4 10l2 6 6 1 6-1 2-6-8-1z"/><path fill="#ffdf62" d="m7 11 7-.6-4 4H8z"/></svg></button>
+<button class="square" id="sound" aria-label="Mute sound" title="Sound · M"><svg><use href="#audio"/></svg></button>
+<button class="square" id="help" aria-label="How to play">?</button>
+<button class="square" id="stop" aria-label="Pause" title="Pause · P" hidden><svg><use href="#pause"/></svg></button>
+</div>
+<div id="shade" hidden>
+<section id="modal" role="dialog" aria-modal="true" aria-labelledby="heading">
+<button class="square close" aria-label="Close">×</button>
+<h1 id="heading"></h1>
+<div id="info"></div>
+<div id="choices"></div>
+</section>
+</div>
+</main>
+<!--install-sheet-->
+<script src="skyline.js"></script>
+<script src="shops.js"></script>
+<script src="vehicles.js"></script><script src="bike-art.js"></script><script src="crossing.js"></script><script src="impact.js"></script>
+<script src="track-effects.js"></script><script src="audio.js"></script><script src="voice.js"></script><script src="announcer.js"></script><script src="booth.js"></script>
+<script src="roadprops.js"></script><script src="art.js"></script>
+<script src="physics.js"></script>
+<script src="blr.js"></script>
+<script src="traces.js"></script><script src="routes.js"></script><script src="race.js"></script>
+<script src="raceitems.js"></script><script src="raceroad.js"></script>
+<script src="three-r180.js"></script>
+<script src="stunt-car.js"></script>
+<script src="three-bikes.js"></script><script src="three-cabs.js"></script>
+<script src="street-art.js"></script><script src="local-streets.js"></script><script src="cinema.js"></script><script src="optics.js"></script><script src="pavement.js"></script><script src="mirror.js"></script><script src="weather.js"></script><script src="livery.js"></script><script src="three-race.js"></script><script src="glrace.js"></script><script src="render.js"></script>
+<script src="garage.js"></script><script src="connect.js"></script><script src="couch.js"></script>
+<script src="ghost.js"></script><script src="highlights.js"></script>
+<script src="share.js"></script><script src="party.js"></script><script src="duel.js"></script>
+<script src="boards.js"></script><script src="hub.js"></script>
+<script src="streets.js"></script><script src="metrics.js"></script><script src="cloud.js"></script>
+<dialog id="driveGuide" aria-labelledby="guideTitle" aria-describedby="guideHint">
+  <section class="driveCard">
+    <button type="button" id="guideClose" aria-label="Hide future guides and continue">×</button>
+    <div class="driveTag">Gully Rush</div>
+    <h2 id="guideTitle">Race controls</h2>
+    <dl id="guideRows"></dl>
+    <p id="guideHint"></p>
+    <label id="guideRemember"><input type="checkbox" id="guideHide"> Don’t show again</label>
+    <button type="button" id="guideGo" autofocus>Let’s race</button>
+  </section>
+</dialog>
+<script src="install.js"></script>
+<script src="guide.js"></script>
+<script src="cityshare.js"></script>
+<script src="quick.js"></script>
+<script src="cockpit.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

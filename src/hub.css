@@ -1,0 +1,251 @@
+/* Driver hub. Navigation and launch stay put while the race sheet scrolls. */
+dialog.rushHub{
+  --rh-gap:clamp(10px,1.7vh,16px);
+  --rh-in:clamp(12px,3vw,22px);
+  width:min(590px,95vw);max-width:95vw;height:auto;
+  max-height:min(94dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 14px));
+  padding:0;overflow:hidden;touch-action:pan-y;color:white;
+  font:800 15px/1.24 "Avenir Next",system-ui,sans-serif;
+  background:linear-gradient(150deg,#2f527f,#1b3256 58%,#17294b);
+  border:3px solid #0a1935;border-radius:24px;
+  box-shadow:0 5px 0 #0a1935,inset 0 2px #cee2ff77,0 16px 58px #071329b0
+}
+dialog.rushHub[open]{display:flex;flex-direction:column}
+.rushHub::backdrop{background:#081631af;backdrop-filter:blur(4px)}
+.rushHub :is(h2,p){margin:0}
+.rushHub button{min-width:0;border-radius:11px;outline-offset:2px;touch-action:manipulation}
+.rushHub :is(button,select):focus-visible{outline:3px solid white}
+.rushHub button:disabled{cursor:default;opacity:.54;filter:none;translate:none}
+.rh-head,.rh-foot,.rh-strip,.rh-nav,.rh-switch,.rh-people,.rh-legs,.rh-paints,.rh-select{
+  display:flex;align-items:center;gap:9px;justify-content:space-between
+}
+.rh-head,.rh-foot{flex:none;padding:12px var(--rh-in)}
+.rh-head{padding-inline-end:14px;border-bottom:1px solid #152847;box-shadow:0 1px #cde3ff29}
+.rh-nav{flex:1;gap:2px;padding:4px;background:#0f2140;border-radius:14px;box-shadow:0 1px #ffffff32}
+.rh-nav button,.rh-switch button,.rh-legs button{flex:1;font-size:clamp(13px,3.35vw,17px);padding:6px 0;min-height:40px}
+.rh-nav button:nth-child(2){flex:1.14}
+.rushHub button.rh-x{width:40px;height:40px;color:white;font-size:26px;flex:none;border-width:2px}
+.rushHub :is(.rh-nav,.rh-people,.rh-switch,.rh-legs) [aria-pressed=true]{
+  color:#101d3a;background:linear-gradient(#fff396,#ffda26 47%,#ffc322 51%,#ffac0c);
+  box-shadow:inset 0 2px #fff9ae,inset 0 -3px #ed8b08,0 2px #0a1731;
+  text-shadow:0 1px #fff599
+}
+.rh-content{
+  min-height:0;overflow:auto;padding:var(--rh-gap) var(--rh-in);
+  overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#769cc9 transparent;
+  display:flex;flex-direction:column;gap:var(--rh-gap)
+}
+.rh-content>*{flex-shrink:0}
+.rh-foot{
+  border-top:1px solid #426996;background:#0d203fcc;
+  box-shadow:0 -5px 12px #0d1c3725;padding-block:13px 17px
+}
+.rh-foot>div{min-width:0}
+.rh-bank{display:flex;align-items:center;gap:6px;color:#ffdc56;font-size:clamp(15px,4vw,19px);font-weight:950;letter-spacing:-.4px}
+.rh-bank::before{
+  content:"₹";display:grid;place-items:center;width:21px;height:21px;flex-shrink:0;
+  font:bold 16px/1 system-ui;border-radius:50%;color:#fffbd0;background:#f69910;
+  border:3px solid #ffdb49;box-shadow:0 2px #ac550c,inset 0 0 0 1px #c67410
+}
+.rh-hint{margin-top:5px;color:#c4dcfa;font-size:clamp(11px,2.8vw,13px);font-weight:700}
+.rushHub button.rh-go{font-size:clamp(17px,4.6vw,23px);flex:none;padding:0 .82em;min-height:50px;border-width:3px;border-radius:14px}
+.rh-go::after{content:"";width:0;height:0;border-block:6px solid transparent;border-left:8px solid currentColor}
+.rh-people{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(4px,1.2vw,9px)}
+.rh-people button,.rh-legs button,.rh-switch button,.rh-secondary{
+  border:2px solid #0b1c39;background:linear-gradient(#395b88,#213c66);
+  box-shadow:inset 0 1px #ffffff35,0 2px #0d1f40
+}
+.rh-people button,.rh-legs button{flex-direction:column;gap:4px;padding:7px 2px}
+.rh-people button{font-size:clamp(11px,3.1vw,15px)}
+.rh-people canvas{display:block;width:min(61px,12vw,8vh);aspect-ratio:1;filter:drop-shadow(0 2px 0 #091c4155)}
+.rh-people span,.rh-legs span{font-size:clamp(10px,2.95vw,13px);font-weight:750}
+.rh-people button[aria-pressed=false] span,.rh-legs button[aria-pressed=false] span{color:#baddff}
+.rh-hero{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;
+  min-height:clamp(127px,20vh,161px);border-radius:16px;overflow:hidden;
+  background:#22569c;border:2px solid #102142;box-shadow:0 2px 0 #081832,inset 0 1px #ffffff40;
+  padding:14px 15px
+}
+.rh-landscape,.rh-hero::before,.rh-hero::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rh-landscape{z-index:-3;object-fit:cover}
+.rh-hero::before{z-index:-2;content:"";background:linear-gradient(105deg,#0c2546f7 4%,#0f2a50ec 42%,#0f244680 62%,transparent 78%),linear-gradient(transparent 61%,#0c1d39aa)}
+.rh-hero::after{content:"";height:6px;top:auto;right:30%;width:35%;background:repeating-linear-gradient(112deg,#ffcf19 0 14px,transparent 14px 21px);z-index:-1}
+.rh-hero-info{width:70%;min-width:0;position:relative}
+.rushHub h2{
+  margin:6px 0;line-height:1.04;font-size:clamp(23px,5.5vw,34px);
+  font-style:italic;letter-spacing:-.04em;font-weight:1000;color:#fffef6;text-shadow:0 3px #0d1b37;
+  text-wrap:balance
+}
+.rh-ride{position:absolute;right:2.2%;bottom:7%;width:26%;height:85%;object-fit:contain;filter:drop-shadow(1px 5px 3px #0917329e)}
+.rh-sub{font-size:clamp(12px,3.4vw,15px);font-weight:750;color:#e5f1ff;text-shadow:0 1px 2px #122245}
+.rh-compact{min-height:clamp(122px,17vh,139px)}
+.rh-compact h2{font-size:clamp(21px,4.8vw,29px)}
+.rh-workride{position:relative}
+.rh-workride .rh-hero{padding-inline:49px 0}
+.rh-workride .rh-hero-info{width:64%}
+.rh-workride .rh-ride{right:9%;width:24%}
+.rh-workride button{
+  position:absolute;width:36px;height:43px;top:calc(50% - 21px);border:2px solid #15274d;background:#152f56d9;
+  font-size:33px;padding-bottom:4px
+}
+.rh-prev{left:5px}
+.rh-next{right:5px}
+.rh-legs,.rh-switch{gap:7px}
+.rh-legs button,.rh-switch button{font-size:clamp(12px,3.2vw,15px)}
+.rh-switch button{min-height:39px}
+.rh-grid{display:grid;gap:10px}
+.rh-title{color:white;font-weight:900;font-size:clamp(17px,4.2vw,21px);line-height:1.18;letter-spacing:-.02em}
+.rh-kicker,.rh-reward{font-size:clamp(11px,2.75vw,13px);font-weight:900}
+.rh-kicker{color:#ffdc5c;letter-spacing:.85px;text-transform:uppercase}
+.rh-reward{color:#7cf4da}
+.rh-copy{color:#c6dcfa;font-weight:650;font-size:clamp(13px,3vw,14px);line-height:1.36}
+.rh-tile{background:#0c203fe0;border:1px solid #41628d;border-radius:15px;padding:14px}
+.rh-tile .rh-title{margin:8px 0 4px}
+.rh-secondary{padding:8px 12px;min-height:40px}
+.rh-colour-0{background:linear-gradient(135deg,#d2e5f8 0 49%,#466181 50%)}
+.rh-colour-1{background:#ff4137}.rh-colour-2{background:#ffb31a}.rh-colour-3{background:#11dcaa}
+.rh-colour-4{background:#33cfff}.rh-colour-5{background:#ad82ff}.rh-colour-6{background:#ff6eaf}
+.rh-part{display:grid;align-items:center;gap:clamp(5px,2.5vw,17px);grid-template-columns:1fr auto 96px;padding:8px 2px;border-bottom:1px solid #496485}
+.rh-part:first-child{padding-top:0}
+.rh-part strong{font-size:17px}
+.rh-part .rh-copy{font-size:13px}
+.rh-part .rh-secondary{color:#ffdc4f}
+.rh-pips{display:flex;gap:4px;transform:skew(-12deg)}
+.rh-pips i{display:block;width:clamp(9px,2.7vw,18px);height:14px;background:#102447;border-radius:2px}
+.rh-pips .lit{background:#ffcd1b;box-shadow:inset 0 2px 0 #fff098}
+.rh-content>div>.rh-kicker+.rh-switch{margin-top:7px}
+.rh-target{padding:12px 15px;background:#102444;border-radius:12px}
+.rh-target>div:last-child{text-align:right}
+.rh-target strong{font-size:clamp(19px,4.9vw,23px);font-variant-numeric:tabular-nums}
+.rh-select{font-size:14px}
+.rh-select select{flex:1;width:0;border:2px solid #091c3a;background:#112747;border-radius:10px;color:#fff;font:inherit;padding:11px 9px}
+@media(max-width:400px){
+  .rh-head{gap:5px;padding:9px}
+  .rh-nav{gap:1px}
+  .rh-nav button{font-size:12px}
+  .rh-part{grid-template-columns:1fr auto 80px}
+  .rh-part .rh-copy{font-size:12px}
+  .rh-go::after{display:none}
+  .rh-people button{letter-spacing:-.4px}
+  .rh-people span{letter-spacing:0}
+  .rh-hint{max-width:128px}
+  .rh-foot{gap:6px}
+  .rushHub button.rh-go{padding:0 .55em}
+  .rh-legs button,.rh-switch button{font-size:12px}
+}
+@media(max-height:520px){
+  dialog.rushHub{--rh-gap:8px;max-height:95dvh;border-radius:18px}
+  .rh-head,.rh-foot{padding-block:6px}
+  .rh-bank::before{width:17px;height:17px;font-size:13px;border-width:2px}
+  .rh-hint{display:inline-block;margin-top:1px}
+  .rh-nav button{min-height:32px}
+  .rushHub button.rh-go{min-height:40px}
+  .rh-hero{min-height:100px}
+  .rh-people button{gap:2px;padding:5px 0}
+}
+.rh-board .rh-kicker:not(:first-child){margin-top:16px}
+.rh-board .rh-strip{font-variant-numeric:tabular-nums;padding:5px 0}
+.rh-board .rh-strip strong{white-space:nowrap;color:#ffda31}
+
+/* Daily grid and the invitation-only version of the same race. */
+.rh-switch[aria-label="Competitions"]{gap:5px}
+.rh-switch[aria-label="Competitions"] button{font-size:clamp(11px,2.96vw,15px);min-height:38px}
+.rh-switch[aria-label="Competitions"] button:nth-child(2){flex:1.1}
+.rushHub .rh-minute{
+  border:1px solid #4b6d9e;background:linear-gradient(110deg,#102443 40%,#183766);
+  padding:10px 15px;box-shadow:inset 4px 0 #ffca24
+}
+.rh-minute>div:first-child strong{color:#ffe066;font-weight:950}
+.rh-minute strong{font-size:clamp(18px,4.8vw,25px);letter-spacing:-.03em}
+.rh-minute-hint{
+  display:flex;align-items:center;justify-content:space-between;gap:5px;
+  font-size:clamp(11px,2.9vw,13px);color:#cce2ff;font-weight:700
+}
+.rh-clock{font-variant-numeric:tabular-nums;white-space:nowrap;color:#7cffe4}
+.rh-actions{display:flex;gap:8px;align-items:center}
+.rh-actions .rh-secondary{flex:1;font-size:clamp(12px,3.2vw,15px);padding:6px 4px;min-height:38px}
+.rh-actions .rh-wa{background:linear-gradient(#1b7a72,#11645e);color:#f2fffe}
+.rh-actions .rh-leave{flex:.6}
+.rh-link{width:100%;font:600 14px system-ui;color:white;background:#0a1b34;border:1px solid #5384b9;border-radius:9px;padding:8px;user-select:all}
+.rushHub [hidden]{display:none!important}
+.rh-city{display:grid;grid-template-columns:27% 1fr auto;align-items:center;gap:9px;font-size:clamp(12px,3vw,15px)}
+.rh-city strong{color:#ffda31;font-variant-numeric:tabular-nums}
+.rh-city progress{width:100%;min-width:0;height:10px;accent-color:#ffd027;border:0;border-radius:8px;background:#132642}
+.rh-city progress::-webkit-progress-bar{background:#132642;border-radius:8px}
+.rh-city progress::-webkit-progress-value{background:linear-gradient(90deg,#ffac18,#ffe374);border-radius:8px}
+.rh-city progress::-moz-progress-bar{background:#ffda31;border-radius:8px}
+@media(max-width:360px){
+  .rh-switch[aria-label="Competitions"]{gap:3px}
+  .rh-switch[aria-label="Competitions"] button{font-size:11px}
+  .rh-actions .rh-secondary{font-size:11px}
+}
+
+/* Workshop. One task at a time, with the current ride and next reward in view. */
+.rh-goal{display:flex;align-items:center;justify-content:space-between;gap:9px;color:#d4e7ff;font-size:clamp(11px,3vw,13px);font-weight:750}
+.rh-goal strong{color:#9bffdd;font-weight:900}
+.rh-goal span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rh-goal progress{min-width:22px;flex:1;width:auto;height:8px;appearance:none;border:0;border-radius:12px;overflow:hidden;background:#091f3d}
+.rh-goal progress::-webkit-progress-bar{background:#091f3d}
+.rh-goal progress::-webkit-progress-value{background:linear-gradient(90deg,#11b7e1,#60f4c2);border-radius:12px}
+.rh-goal progress::-moz-progress-bar{background:#60f4c2}
+.rh-part .rh-secondary{flex-direction:column;gap:4px;font-size:14px;min-height:43px;padding:6px 2px}
+.rh-part .rh-secondary:disabled{opacity:1;color:#d0dbee;background:#192f52;box-shadow:none}
+.rh-part .rh-secondary small{color:#c1d3ed;font-size:10px;font-weight:700}
+.rh-part:last-child{border-bottom:0;padding-bottom:0}
+.rh-paints{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:6px}
+.rushHub .rh-paints button{display:flex;flex-direction:column;justify-content:flex-start;gap:5px;
+  min-height:80px;padding:7px 1px;background:#0e2445a6;font-size:clamp(10px,2.65vw,12px);line-height:1.16}
+.rushHub .rh-paints button:disabled{opacity:.77}
+.rh-paints button i{width:clamp(31px,8.5vw,40px);aspect-ratio:1;display:grid;place-items:center;border:2px solid #0a1b35;
+  border-radius:50%;box-shadow:inset 0 2px 3px #fff8;font-size:23px;font-style:normal;text-shadow:0 1px 3px #12203c}
+.rh-paints button i svg{width:17px;height:17px;color:#0f203e;filter:none}
+.rh-paints button small{font-size:11px;font-weight:750;color:#a8e0ff}
+.rh-paints [aria-pressed=true] i{outline:2px solid white}
+.rh-colour-7{background:#bcfb35}.rh-colour-8{background:#5464ff}.rh-colour-9{background:#ffe3a0}
+.rushHub .rh-paints [aria-pressed=true],.rushHub .rh-skies [aria-pressed=true]{background:#0f2947;box-shadow:inset 0 0 0 2px #64ffdc;color:#8fffe0}
+.rh-skies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rh-skies button{align-items:flex-start;flex-direction:column;gap:5px;text-align:left;text-shadow:0 1px #0d1e3f;padding:13px 12px;min-height:72px}
+.rh-skies strong{font-size:clamp(14px,4vw,18px)}
+.rh-skies span{font-size:clamp(11px,3vw,13px);font-weight:700;color:#deedff;line-height:1.25}
+.rh-skies [data-rh-sky="0"]{background:linear-gradient(135deg,#1c416d,#2486bc)}
+.rh-skies [data-rh-sky="1"]{background:linear-gradient(135deg,#1d3057,#345091)}
+.rh-skies [data-rh-sky="2"]{background:linear-gradient(135deg,#223d5e,#5f7f9b)}
+.rh-skies [data-rh-sky="3"]{background:linear-gradient(135deg,#302b68,#933e71)}
+.rh-reg{display:grid;gap:7px}
+.rh-reg label{font-size:16px;font-weight:900}
+.rh-stamp{justify-self:center;display:flex;align-items:stretch;border-radius:6px;overflow:hidden;background:#ffdc49;border:2px solid #0a1832;box-shadow:0 2px 0 #0b1936}
+.rh-stamp b{background:#1655b9;padding:6px 5px;display:grid;align-items:end;font-size:11px}
+.rh-stamp strong{padding:6px 12px;color:#0d172d;letter-spacing:1px;font:900 24px/1.2 ui-monospace,monospace}
+.rh-reg>div:last-child{display:flex;gap:6px}
+.rh-reg input{flex:1;min-width:0;max-width:100%;padding:7px 9px;background:#0c1e3c;color:white;border:1px solid #6e95c4;
+  border-radius:9px;font:800 16px ui-monospace,monospace;user-select:text;touch-action:manipulation}
+.rh-reg button{font-size:clamp(12px,3vw,14px);padding:8px 9px}
+.rh-reg .rh-save{color:#ffdf52}
+@media(max-width:380px){
+  .rh-part .rh-secondary{font-size:13px}
+  .rh-reg>div:last-child{display:grid;grid-template-columns:1fr 1fr}
+  .rh-reg input{grid-column:1/-1;width:100%}
+  .rh-skies button{padding:10px 8px}
+  .rh-paints{gap:4px}
+  .rushHub .rh-paints button{font-size:10px;overflow-wrap:anywhere}
+}
+@media(max-height:510px) and (min-width:640px){
+  .rushHub:has(.rh-workride){width:min(800px,96vw)}
+  .rh-content:has(.rh-workride){display:grid;grid-template-columns:36% minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start}
+  .rh-workride{grid-column:1;grid-row:1/3}
+  .rh-goal{grid-column:1;grid-row:3;flex-wrap:wrap;align-items:center}
+  .rh-goal progress{order:3;flex-basis:100%}
+  .rh-workride .rh-hero-info{width:68%}
+  .rh-workride .rh-hero h2{font-size:18px}
+  .rh-workride .rh-ride{right:12%;width:20%;bottom:8%}
+  .rh-workride .rh-hero{padding:8px 0 8px 40px;min-height:138px}
+  .rh-workride button{width:30px}
+  .rh-content:has(.rh-workride)>.rh-switch{grid-column:2;grid-row:1}
+  .rh-content:has(.rh-workride)>:last-child{grid-column:2;grid-row:2/-1}
+  .rh-part{padding:4px 0}
+  .rh-part .rh-copy{font-size:11px}
+  .rh-part .rh-secondary{min-height:36px}
+  .rh-paints button i{width:28px}
+  .rushHub .rh-paints button{min-height:60px;font-size:11px}
+  .rh-skies button{padding:8px 10px;min-height:62px}
+}
