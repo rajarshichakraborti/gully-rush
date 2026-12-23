@@ -329,3 +329,19 @@ h1{color:#ffdb36;font-size:clamp(26px,5vh,40px);letter-spacing:-.035em;font-styl
 @media(max-height:560px) and (orientation:landscape){
  #game[data-race=true] #circuitBar.hasPenalty~:is(#notice,#bonus,#jumpWarn){top:calc(var(--top) + 75px)}
 }
+
+/* Keep the style card out of the map, cockpit and touch control areas. */
+#styleRun {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  width: clamp(142px, 22vh, 204px);
+  height: auto;
+}
+#styleRun:not([hidden]) + #driftReadout {
+  top: calc(100% + 12px + clamp(39px, 6.04vh, 56px));
+}
+@media (max-height: 450px), (max-width: 480px) {
+  #styleRun { width: 131px; }
+  #styleRun:not([hidden]) + #driftReadout { top: calc(100% + 45px); }
+}

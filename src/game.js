@@ -15,6 +15,7 @@
  const leagueMode=()=>runMeta?.kind==='arcade'||runMeta?.kind==='boss';
  const isMinute=()=>runMeta?.kind==='minute';
  const isQuick=()=>runMeta?.kind==='quick';
+ const styleRace=()=>!online&&!challenge&&(!runMeta||runMeta.kind==='track');
  function refreshGarage(){
    const settings=RushHub.settings(ride,variant);
    garageStyle={paintColor:settings.paintColor,plate:RushStreets.plate()};
@@ -249,6 +250,7 @@
     row('Steer','Hold ← / → or A / D')+row('Full throttle','Hold W or Gas')+row('Brake','S or ↓')+row('Drift','Brake while steering at speed')+
     row('Nitro','Space, N or Shift')+row('Jump','↑, J or tap the road')+row('Hit a rival','F or tap Hit')+row('Horn / pause','H / P or Esc')+
     '<p>Flyover ramps launch you automatically. Press Jump again before the apex for a <em>360°</em>. Steer onto the green strip to refill Nitro and chain perfect landings.</p>'+
+    '<p><em>Style 100</em> · In a solo Race, make a close pass, straighten out after a clean drift, spin 360° and land on green. Each move scores 25 once. Your time and credits stay separate.</p>'+
     '<p><em>500 km/h overdrive</em> · Draft behind another vehicle, make two close passes, straighten out after a clean drift or land on green. Fire Nitro when it turns gold.</p>'+
     '<p>At Wanted 3/3, follow the escape arrows for points and Nitro. Getting caught costs three seconds. In rain, jump or steer around standing water to keep your speed.</p>'+
     '<p><em>Quick Play</em> gives you three short races each day. Finish all three for bonus credits and come back after midnight IST to keep your streak. Try <em>Quick Match</em> in Multiplayer to race another player online.</p>'+
@@ -519,6 +521,7 @@
      })
    }
    if(!reveal)RushMetrics.start(run,online?{kind:'online'}:runMeta);
+   show('styleRun',styleRace());
    show('strike',!online||!run.pack);
    $('nitro').querySelector('kbd').textContent='Space';
    $('nitro').title='Nitro · Space, N or Shift';
@@ -629,6 +632,7 @@
        '<p class="raceDetail">'+r.city+' · '+(r.length/1000).toFixed(1)+' km · '+rideLabel+' · '+Math.round(r.peak*3.6)+' km/h</p>'+
        (head?'<p class="muted">Your rival left before finishing.</p>':'<p id="creditsWon" class="gain"></p>')+
        (r.penalty?'<p class="raceDetail">Includes '+r.penalty+'s in penalties</p>':'')+
+       (styleRace()?'<p class="raceDetail">'+StyleRun.summary(r)+'</p>':'')+
        '<details class="recap"><summary>Race stats and splits</summary>'+
        row('At the line',ordinal(r.lineRank||r.rank)+' · '+stamp(r.t))+
        (r.pedHits?row('Pedestrian penalties','+'+r.pedHits*5+' s'):'')+(r.fines?row('Police fines','+'+r.fines*3+' s'):'')+
@@ -730,6 +734,7 @@
      opts.splice(1,0,[RushCockpit.enabled()?'Chase cam':'Cockpit',switchCamera]);
      if(coarse()&&window.DeviceOrientationEvent)opts.push([tilt?'Tilt off':'Tilt on',switchTilt]);
      dialog('Paused',(runMeta?.objective?'<p><em>'+runMeta.objective+'</em></p>':'')+row(run.route.name,ordinal(run.rank)+' · '+stamp(run.official))+row(run.locality,fmt(run.length-run.d)+' m left')+
+       (styleRace()?'<p>'+StyleRun.summary(run)+'</p>':'')+
        '<p>Steer with the arrows or A / D. Hold W or Gas for top speed. Press S or Brake while turning for a bigger drift. Tap the road or press ↑ to jump. Jump again on a flyover launch for a 360° and aim for green.</p><p>C switches camera. Space boosts. Grab the purple horn and press H to stun rivals.</p><small>'+view.gpu()+(run.route.loop?' · CIRCUIT':' · STAGE')+'</small>',opts,resume,'pause');
      return
    }
@@ -767,6 +772,7 @@
        }
      }
      if(paintHud){
+       if(!$('styleRun').hidden)StyleRun.paint($('styleRun'),run);
        put('timer',stamp(run.official));put('remaining',fmt(Math.max(0,run.length-run.d))+' m left')
      }
      $('circuitBar').classList.toggle('hasPenalty',run.penalty>0);
