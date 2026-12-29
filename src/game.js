@@ -524,6 +524,12 @@
    {
      $('mini').innerHTML=RushRoutes.map(run.route);lastMap=-1;
      const svg=$('mini').firstElementChild;
+     run.navigation=RushNavigation.make(run.route,run.track);
+     show('routeNav',true);
+     // Draw the next detected bend on the same north-up map as the racers.
+     const ns='http://www.w3.org/2000/svg';
+     const north=document.createElementNS(ns,'text');north.setAttribute('x','158');north.setAttribute('y','13');north.setAttribute('fill','#d2e8f2');north.setAttribute('font-size','9');north.setAttribute('font-weight','800');north.textContent='N ↑';svg.append(north);
+     if(run.route.mapped){run.navDot=document.createElementNS(ns,'circle');run.navDot.setAttribute('r','5');run.navDot.setAttribute('fill','#65e6ff');run.navDot.setAttribute('stroke','#102335');run.navDot.setAttribute('stroke-width','1.5');svg.append(run.navDot);}
      dots=[...run.rivals,...(run.peer?[run.peer]:[]),...(run.pack||[]),run].map(a=>{
        const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
        dot.setAttribute('r',a===run?'8':'5');dot.setAttribute('fill',a===run?'#ffdc00':a.color);
@@ -798,7 +804,19 @@
          $('deliveryHUD').classList.toggle('near',delivery.near);
        }
        if(!$('styleRun').hidden)StyleRun.paint($('styleRun'),run);
-       put('timer',stamp(run.official));put('remaining',fmt(Math.max(0,run.length-run.d))+' m left')
+       put('timer',stamp(run.official));put('remaining',fmt(Math.max(0,run.length-run.d))+' m left');
+       if(run.navigation){
+         const n=run.navigation.at(run.d),mapped=run.route.mapped;
+         const direction=n.ended?'FINISH':n.turn?(n.turn.side==='left'?'↰ ':'↱ ')+n.turn.kind+' '+n.turn.side+' · '+RushNavigation.distanceLabel(n.turnDistance):'↑ Continue';
+         put('navManeuver',direction+(mapped&&!n.ended?' · '+n.heading:''));
+         put('navCheckpoint',n.ended?'Course complete':n.name+' · '+RushNavigation.distanceLabel(n.stop));
+         const local=window.LocalStreets?.nativeName(n.name)||'';
+         put('navNative',mapped?(local||'Mapped course'):'Arcade layout');
+         if(run.navDot){
+            run.navDot.setAttribute('visibility',n.turn?'visible':'hidden');
+            if(n.turn){const [x,y]=run.track.point(n.turn.d);run.navDot.setAttribute('cx',x);run.navDot.setAttribute('cy',y)}
+         }
+       }
      }
      $('circuitBar').classList.toggle('hasPenalty',run.penalty>0);
      show('penalty',run.penalty>0);put('penalty','+'+run.penalty+'s penalty');
