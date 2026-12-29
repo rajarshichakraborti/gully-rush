@@ -24,6 +24,10 @@ for(const route of RushRoutes.list.filter(r=>r.length>=3200))for(const ride of [
   cases++;
 }
 const route=RushRoutes.list.find(r=>r.id==='cooke');
+assert.deepEqual(RushDelivery.invite('#delivery=cooke.auto',RushRoutes.list),{route,ride:'auto'});
+assert.deepEqual(RushDelivery.invite('#delivery',RushRoutes.list),{route:null,ride:null});
+assert.equal(RushDelivery.invite('#delivery=bad.auto',RushRoutes.list),null);
+assert.equal(RushDelivery.invite('#delivery=cooke.bus',RushRoutes.list),null);
 const race=new Gully.Race('auto',route,()=>{});race.configure({mode:'delivery'});
 const m=race.delivery;
 race.d=m.stations[0].d+35;RushDelivery.step(race);assert.equal(m.missed,1);
