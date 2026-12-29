@@ -9,7 +9,8 @@
   };
   const label=(city,ride,job)=>(menu[city]||menu.Bengaluru)[ride==='auto'?'auto':'bike'][job];
   const speed=run=>run.ride==='auto'?32:36; // m/s; arcade service zone, not real driving advice.
-  const deadline=length=>Math.min(600,Math.max(95,Math.ceil(length/75)+40));
+  const eligible=route=>!!route&&route.length>=3200&&route.length<=30000;
+  const deadline=length=>Math.min(600,Math.max(95,Math.ceil(length/65)+55));
   function prepare(run){
     const stations=[];
     const half=34;
@@ -57,7 +58,13 @@
     }else if(delta< -34){
       s.state='missed';m.missed++;
       if(s.kind==='drop')m.collected[s.job]=false;
-      m.index++;run.emit('deliveryMiss',s.name);
+      m.index++;
+      // A missed pickup makes its matching drop-off impossible. Skip the
+      // empty stop immediately instead of directing the player to it.
+      if(s.kind==='pick'&&m.stations[m.index]?.job===s.job){
+        m.stations[m.index].state='missed';m.index++;
+      }
+      run.emit('deliveryMiss',s.name);
     }
   }
   function status(run){
@@ -66,7 +73,7 @@
     if(!s)return {text:m.done===2?'Jobs complete — reach the finish':'Reach the finish · retry missed jobs',near:false,station:null};
     const gap=Math.max(0,Math.ceil(s.d-run.d));
     const side=s.lane<0?'← LEFT':'RIGHT →';
-    return {text:(s.kind==='pick'?'PICK UP ':'DROP OFF ')+s.name+' · '+side+(gap>34?' · '+gap+' m':' · BRAKE'),near:gap<220,station:s};
+    return {text:(s.kind==='pick'?'PICK UP ':'DROP OFF ')+s.name+' · '+side+(gap>34?' · '+gap+' m':' · BRAKE'),near:gap<220,station:s,loaded:m.collected.some(Boolean)};
   }
   // A campaign can deep-link a particular city course and courier without
   // sending any personal identifier or changing the referral query parameter.
@@ -74,9 +81,9 @@
     if(hash==='#delivery')return {route:null,ride:null};
     const match=/^#delivery=([a-z0-9-]{1,40})\.(auto|bike)$/.exec(hash);
     if(!match)return null;
-    const route=routes.find(r=>r.id===match[1]&&r.length>=3200);
+    const route=routes.find(r=>r.id===match[1]&&eligible(r));
     return route?{route,ride:match[2]}:null;
   }
   const won=run=>!!run.delivery&&run.delivery.done===2&&run.delivery.integrity>=50&&run.official<=run.delivery.limit;
-  window.RushDelivery={prepare,step,status,won,deadline,speed,invite};
+  window.RushDelivery={prepare,step,status,won,deadline,speed,invite,eligible};
 })();
