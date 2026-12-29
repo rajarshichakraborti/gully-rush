@@ -190,7 +190,7 @@
    }
    prepareMode(mode,seed,boss){
      this.mode=mode;
-     if(mode==='delivery')this.deadline=600;
+     if(mode==='delivery')RushDelivery.prepare(this);
      if(mode==='elimination')this.nextCut=20;
      if(mode==='boss'||mode==='autos'){
        this.gridSize=this.remaining=this.rank=mode==='boss'?2:8;
@@ -825,6 +825,7 @@
      if(this.route.marks){while(zone+1<this.route.marks.length&&this.d>=this.route.marks[zone+1])zone++}
      else zone=floor(this.d/this.length*this.route.places.length);
      if(zone!==this.zone&&zone<this.route.places.length){this.zone=zone;if(this.t-(this.lastSign||0)>2.6&&this.length-this.d>100){this.lastSign=this.t;this.emit('checkpoint',this.locality)}}
+     if(this.delivery)RushDelivery.step(this);
      this.score=floor(this.d)+this.bonus;
      if(this.d<this.length){
        if(this.deadline&&this.official+1e-8>=this.deadline){
