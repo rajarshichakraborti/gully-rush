@@ -6,7 +6,7 @@ for(const n of ['physics','three-r180','traces','routes','delivery','race','hub'
   vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../src',n+'.js'),'utf8'),{filename:n+'.js'});
 }
 let cases=0;
-for(const route of RushRoutes.list.filter(r=>r.length>=3200))for(const ride of ['auto','bike']){
+for(const route of RushRoutes.list.filter(RushDelivery.eligible))for(const ride of ['auto','bike']){
   const events=[],r=new Gully.Race(ride,route,(e,v)=>events.push([e,v]),ride==='bike'?'delivery':'sport');
   r.configure({mode:'delivery'});
   const m=r.delivery;assert.equal(m.stations.length,4);
@@ -28,9 +28,11 @@ assert.deepEqual(RushDelivery.invite('#delivery=cooke.auto',RushRoutes.list),{ro
 assert.deepEqual(RushDelivery.invite('#delivery',RushRoutes.list),{route:null,ride:null});
 assert.equal(RushDelivery.invite('#delivery=bad.auto',RushRoutes.list),null);
 assert.equal(RushDelivery.invite('#delivery=cooke.bus',RushRoutes.list),null);
+assert.equal(RushDelivery.invite('#delivery=sapa.auto',RushRoutes.list),null);
+assert.ok(RushRoutes.list.filter(RushDelivery.eligible).every(r=>RushDelivery.deadline(r.length)>r.length/75));
 const race=new Gully.Race('auto',route,()=>{});race.configure({mode:'delivery'});
 const m=race.delivery;
-race.d=m.stations[0].d+35;RushDelivery.step(race);assert.equal(m.missed,1);
+race.d=m.stations[0].d+35;RushDelivery.step(race);assert.equal(m.missed,1);assert.equal(m.index,2);assert.equal(m.stations[1].state,'missed');
 race.d=m.stations[1].d;race.x=m.stations[1].lane;race.v=25;RushDelivery.step(race);assert.equal(m.done,0);
 assert.equal(RushDelivery.won(race),false);
 // An untouched ordinary race does not acquire package state, time limits or edited traffic.
