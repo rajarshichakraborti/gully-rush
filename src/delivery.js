@@ -68,6 +68,15 @@
     const side=s.lane<0?'← LEFT':'RIGHT →';
     return {text:(s.kind==='pick'?'PICK UP ':'DROP OFF ')+s.name+' · '+side+(gap>34?' · '+gap+' m':' · BRAKE'),near:gap<220,station:s};
   }
+  // A campaign can deep-link a particular city course and courier without
+  // sending any personal identifier or changing the referral query parameter.
+  function invite(hash,routes){
+    if(hash==='#delivery')return {route:null,ride:null};
+    const match=/^#delivery=([a-z0-9-]{1,40})\.(auto|bike)$/.exec(hash);
+    if(!match)return null;
+    const route=routes.find(r=>r.id===match[1]&&r.length>=3200);
+    return route?{route,ride:match[2]}:null;
+  }
   const won=run=>!!run.delivery&&run.delivery.done===2&&run.delivery.integrity>=50&&run.official<=run.delivery.limit;
-  window.RushDelivery={prepare,step,status,won,deadline,speed};
+  window.RushDelivery={prepare,step,status,won,deadline,speed,invite};
 })();
