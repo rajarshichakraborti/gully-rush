@@ -130,11 +130,11 @@
   }
   const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+d+'"/></svg>';
   const tick='M4 12l5 5L20 6',lock='M5 10h14v11H5Zm3-1V7a4 4 0 0 1 8 0v2m-4 5v3';
-  function open({route,ride,variant='sport',tab='arcade',initialMode,play,close}){
+  function open({route,ride,variant='sport',tab='arcade',initialMode,initialVehicle,play,close}){
     if(document.querySelector('dialog.streetLeague'))return;
     if(!['arcade','boss','plate'].includes(tab))tab='arcade';
     const data=read();
-    let mode=initialMode==='delivery'?1:data.preferred,stage=Math.min(data.level,3),active,choice=null;
+    let mode=initialMode==='delivery'?1:data.preferred,stage=Math.min(data.level,3),active,choice=initialVehicle==='auto'?'Auto courier':initialVehicle==='bike'?'Food courier':null;
     const courses=races.map(r=>r.eligible(route)?route:track(r.route));
     const garage={ride,variant,rideLabel:rideName(ride,variant)};
     const dialog=document.createElement('dialog');
