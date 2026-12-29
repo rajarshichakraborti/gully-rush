@@ -111,7 +111,8 @@
 </section>
 <div id="hud" hidden>
 <div id="circuitBar" hidden>
-<div id="mini"></div><div><div id="timer">0:00.00</div><small id="remaining"></small><span id="penalty" hidden></span></div>
+<div id="mini"></div><div class="raceClock"><div id="timer">0:00.00</div><small id="remaining"></small><span id="penalty" hidden></span></div>
+<div id="routeNav" hidden><strong id="navManeuver"></strong><small id="navCheckpoint"></small><small id="navNative"></small></div>
 </div>
 <div class="runStats top-left panel"><div><span id="score">0</span><small id="meters">0 m</small></div><div><svg><use href="#coin"/></svg><strong id="count">0</strong></div>
 <canvas id="styleRun" role="img" width="408" height="112" hidden></canvas>
@@ -151,7 +152,7 @@
 <script src="roadprops.js"></script><script src="art.js"></script>
 <script src="physics.js"></script>
 <script src="blr.js"></script>
-<script src="traces.js"></script><script src="routes.js"></script><script src="delivery.js"></script><script src="race.js"></script>
+<script src="traces.js"></script><script src="routes.js"></script><script src="navigation.js"></script><script src="delivery.js"></script><script src="race.js"></script>
 <script src="raceitems.js"></script><script src="raceroad.js"></script>
 <script src="three-r180.js"></script>
 <script src="stunt-car.js"></script>
