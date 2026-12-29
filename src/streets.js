@@ -10,10 +10,10 @@
       icon:'M8 21V3L3 8m5-5 5 5m3-5v18l5-5m-5 5-5-5',
       goal:'Make 3 close passes',tip:'Traffic is coming straight at you. Slip past three vehicles without touching them.',
       eligible:r=>r.length>=4000,won:r=>r.cuts>=3,stat:r=>r.cuts+' close passes',prize:250},
-    {mode:'delivery',name:'10 Minute Delivery',short:'Delivery',route:'full',weather:'Clear',
+    {mode:'delivery',name:'Delivery Rush',short:'Delivery',route:'cooke',weather:'Clear',
       icon:'M9 2h6m-3 1v2m6 2 2-2M12 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16m0 4v4l3 2',
-      goal:'Finish in 10 minutes',tip:'One hot parcel. One full lap of Bengaluru’s ring road. Penalties eat into your ten minutes.',
-      eligible:r=>r.id==='full',won:r=>r.official<=600,stat:()=>'',prize:900},
+      goal:'Complete both deliveries',tip:'Pick up and drop off two jobs. Move to the marked curb and brake through each bay. Keep cargo above 50% and beat the clock.',
+      eligible:r=>r.length>=3200,won:r=>RushDelivery.won(r),stat:r=>(r.delivery?.done||0)+'/2 jobs · '+(r.delivery?.integrity??100)+'% cargo',prize:900},
     {mode:'elimination',name:'Last Man Standing',short:'Knockout',route:'sea',weather:'Dusk',
       icon:'M3 20h18M5 17v-6h4v6m0 0V5h6v12m0 0v-4h4v4',
       goal:'Win the final sprint',tip:'Last place drops out every 20 seconds until two remain. Then it’s a dash for the line.',
@@ -130,11 +130,11 @@
   }
   const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+d+'"/></svg>';
   const tick='M4 12l5 5L20 6',lock='M5 10h14v11H5Zm3-1V7a4 4 0 0 1 8 0v2m-4 5v3';
-  function open({route,ride,variant='sport',tab='arcade',play,close}){
+  function open({route,ride,variant='sport',tab='arcade',initialMode,play,close}){
     if(document.querySelector('dialog.streetLeague'))return;
     if(!['arcade','boss','plate'].includes(tab))tab='arcade';
     const data=read();
-    let mode=data.preferred,stage=Math.min(data.level,3),active,choice=null;
+    let mode=initialMode==='delivery'?1:data.preferred,stage=Math.min(data.level,3),active,choice=null;
     const courses=races.map(r=>r.eligible(route)?route:track(r.route));
     const garage={ride,variant,rideLabel:rideName(ride,variant)};
     const dialog=document.createElement('dialog');
@@ -165,15 +165,16 @@
     function arcade(){
       const event=races[mode],course=courses[mode];
       const standard=event.mode==='autos'?{ride:'auto',variant:'sport',rideLabel:'Auto'}:
-        event.mode==='delivery'?{ride:'bike',variant:'delivery',rideLabel:'Delivery rider'}:garage;
+        event.mode==='delivery'?{ride:'bike',variant:'delivery',rideLabel:'Food courier'}:garage;
       const available=RushRoutes.list.filter(event.eligible);
       const unlocked=builds.map((_,i)=>build(i)).slice(1,data.level+1)
         .filter(b=>event.mode!=='delivery'&&(event.mode!=='autos'||b.ride==='auto'));
-      const spec=unlocked.find(b=>b.rideLabel===choice)||standard;
+      const deliveryRides=event.mode==='delivery'?[standard,{ride:'auto',variant:'sport',rideLabel:'Auto courier'}]:null;
+      const spec=(deliveryRides||unlocked).find(b=>b.rideLabel===choice)||standard;
       active={kind:'arcade',mode:event.mode,title:event.name,objective:event.goal,route:course,
         weather:event.weather,traffic:['autos','wrongway'].includes(event.mode)?'Heavy':'Normal',...spec};
       const prize=data.arcade[mode]?'Cleared':'+'+event.prize+' first clear';
-      const fixed=available.length===1,rides=[standard,...unlocked];
+      const fixed=available.length===1,rides=deliveryRides||[standard,...unlocked];
       body.innerHTML='<div class="sl-grid"><div class="sl-row" role="group" aria-label="Arcade modes">'+races.map((e,i)=>
         '<button data-mode="'+e.mode+'" aria-pressed="'+(i===mode)+'" aria-label="'+e.name+'">'+icon(e.icon)+
         '<span>'+e.short+'</span>'+(data.arcade[i]?'<b>✓</b>':'')+'</button>').join('')+
@@ -187,7 +188,7 @@
       const select=find('[aria-label="Arcade track"]'),vehicle=find('[aria-label="League ride"]');
       if(select)select.onchange=()=>{courses[mode]=available[select.selectedIndex];render('[aria-label="Arcade track"]')};
       if(vehicle)vehicle.onchange=()=>{choice=rides[vehicle.selectedIndex].rideLabel;render('[aria-label="League ride"]')};
-      go.textContent='Race now';note.textContent=data.arcade.filter(Boolean).length+' / 5 modes cleared'
+      go.textContent=event.mode==='delivery'?'Start shift':'Race now';note.textContent=data.arcade.filter(Boolean).length+' / 5 modes cleared'
     }
     function battle(){
       active=boss(stage);
