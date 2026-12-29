@@ -92,3 +92,8 @@ dialog.streetLeague[open]{display:flex;flex-direction:column}
 @media(max-width:735px){#deliveryHUD{top:calc(var(--top) + 6.7em);width:min(76vw,330px);font-size:12px}}
 
 #tour #deliveryRush{background:linear-gradient(155deg,#1f856f,#196055 49%,#144947 51%,#103e43);border-color:#082c38}#tour #deliveryRush svg{color:#8affd5}
+
+/* Keep hazard and status messaging below the delivery panel, including penalties. */
+#game[data-race=true][data-delivery=true] #circuitBar~:is(#notice,#bonus,#jumpWarn){top:calc(var(--top) + 250px);font-size:clamp(18px,3vh,30px);max-width:88vw}
+@media(max-width:735px) and (orientation:portrait){#game[data-delivery=true] #deliveryHUD{top:calc(var(--top) + 136px);width:min(75vw,330px)}#game[data-race=true][data-delivery=true] #circuitBar~:is(#notice,#bonus,#jumpWarn){top:calc(var(--top) + 233px);font-size:clamp(14px,4vw,21px)}}
+@media(max-height:560px) and (orientation:landscape){#game[data-delivery=true] #deliveryHUD{top:calc(var(--top) + 68px);width:min(46vw,340px);padding:.3em .55em;font-size:11px}#game[data-race=true][data-delivery=true] #circuitBar~:is(#notice,#bonus,#jumpWarn){top:calc(var(--top) + 140px);font-size:15px;max-width:60vw}}
