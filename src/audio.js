@@ -4,7 +4,7 @@
   let ctx, master, main, road, music, noise, stringWave, hornWave;
   let deck=null, tune=null, fetchTrack, decoding, playhead=0, started=0;
   let city='Bengaluru', variant='sport', preview=false, lastDuck=-1, lastSiren=0;
-  let choice='rush', bg=.73, sfx=.88, commentary=false;
+  let choice='rush', bg=.73, sfx=.88, commentary=true;
   const storeKey='rush-mix-v1';
   const bounded=v=>Number.isFinite(v)?Math.max(0,Math.min(v,1)):1;
   try{
@@ -12,7 +12,7 @@
     if(['rush','city','off'].includes(saved.station))choice=saved.station;
     if(typeof saved.bg==='number')bg=bounded(saved.bg);
     if(typeof saved.sfx==='number')sfx=bounded(saved.sfx);
-    commentary=saved.commentary===true
+    if(typeof saved.commentary==='boolean')commentary=saved.commentary
   }catch{}
   // Fixed commentary lines only, with an installed voice for the city's
   // language. When a matching on-device voice is absent, use captions.
@@ -92,8 +92,48 @@
       [/Chirag|Nehru|Lajpat/i,'Bas, agla cut!', 'बस, अगला कट!']
     ]
   };
+  // Event-specific rotations: caption + matching script, never a remote or recorded personal voice.
+  const streetCalls={
+    Bengaluru:{
+      nearMiss:[['Ayyo, swalpa gap-u!', 'ಅಯ್ಯೋ, ಸ್ವಲ್ಪ ಗ್ಯಾಪು!'],['Sakkat escape, maga!', 'ಸಕ್ಕತ್ ಎಸ್ಕೇಪ್ ಮಗಾ!']],
+      nitro:[['Banni guru, full speed!', 'ಬನ್ನಿ ಗುರು, ಫುಲ್ ಸ್ಪೀಡ್!'],['Maga, josh ide!', 'ಮಗಾ, ಜೋಶ್ ಇದೆ!']],
+      deliveryPickup:[['Order ready, guru!', 'ಆರ್ಡರ್ ರೆಡಿ ಗುರು!']],
+      deliveryDrop:[['Parcel kottaytu, maga!', 'ಪಾರ್ಸೆಲ್ ಕೊಟ್ಟಾಯ್ತು ಮಗಾ!']],
+      deliveryMiss:[['Ayyo, stop miss aaytu!', 'ಅಯ್ಯೋ, ಸ್ಟಾಪ್ ಮಿಸ್ ಆಯ್ತು!']],
+      bump:[['Swalpa nodi, guru!', 'ಸ್ವಲ್ಪ ನೋಡಿ ಗುರು!']],
+      perfectDrift:[['Sakkat control, maga!', 'ಸಕ್ಕತ್ ಕಂಟ್ರೋಲ್ ಮಗಾ!']]
+    },
+    Kolkata:{
+      nearMiss:[['O dada, alper jonno!', 'ও দাদা, অল্পের জন্য!'],['Ekdom gheshe gelo!', 'একদম ঘেঁষে গেল!']],
+      nitro:[['Ebar chap dao, dada!', 'এবার চাপ দাও দাদা!'],['Byapok speed!', 'ব্যাপক স্পিড!']],
+      deliveryPickup:[['Dada, order ready!', 'দাদা, অর্ডার রেডি!']],
+      deliveryDrop:[['Baah! Parcel pouchhe gechhe!', 'বাহ! পার্সেল পৌঁছে গেছে!']],
+      deliveryMiss:[['Arey, stop ta chole gelo!', 'আরে, স্টপটা চলে গেল!']],
+      bump:[['Dada, dekhe chalao!', 'দাদা, দেখে চালাও!']],
+      perfectDrift:[['Darun baank niyechho!', 'দারুণ বাঁক নিয়েছ!']]
+    },
+    Mumbai:{
+      nearMiss:[['Arey baap re, thodkyat!', 'अरे बाप रे, थोडक्यात!'],['Bagh re bhau!', 'बघ रे भाऊ!']],
+      nitro:[['Kay bhau, jhakaas!', 'काय भाऊ, झकास!'],['Bhau, ek number!', 'भाऊ, एक नंबर!']],
+      deliveryPickup:[['Bhau, parcel tayaar!', 'भाऊ, पार्सल तयार!']],
+      deliveryDrop:[['Zala re bhau, delivery!', 'झालं रे भाऊ, डिलिव्हरी!']],
+      deliveryMiss:[['Arey, thamba chukla!', 'अरे, थांबा चुकला!']],
+      bump:[['Jara sambhalun, bhau!', 'जरा सांभाळून भाऊ!']],
+      perfectDrift:[['Ek number valan!', 'एक नंबर वळण!']]
+    },
+    Delhi:{
+      nearMiss:[['O bhai, baal baal!', 'ओ भाई, बाल बाल!'],['Arre yaar, gap dekha?', 'अरे यार, गैप देखा?']],
+      nitro:[['Oye hoye, kya baat hai!', 'ओए होए, क्या बात है!'],['Bhagao bhai, full josh!', 'भगाओ भाई, फुल जोश!']],
+      deliveryPickup:[['Bhai, order taiyaar!', 'भाई, ऑर्डर तैयार!']],
+      deliveryDrop:[['Kaam ho gaya, boss!', 'काम हो गया, बॉस!']],
+      deliveryMiss:[['Arre, stop nikal gaya!', 'अरे, स्टॉप निकल गया!']],
+      bump:[['Dekh ke, bhai!', 'देख के, भाई!']],
+      perfectDrift:[['Kya control hai, yaar!', 'क्या कंट्रोल है, यार!']]
+    }
+  };
+  const rotations=new Map();
   const escapeCall={Bengaluru:['Daari siktu!', 'ದಾರಿ ಸಿಕ್ತು!'],Kolkata:['Phank peyechhi!', 'ফাঁক পেয়েছি!'],Mumbai:['Rasta mokla!', 'रस्ता मोकळा!'],Delhi:['Nikal gaye, bhai!', 'निकल गए भाई!']};
-  const cueIndex={nearMiss:0,overdrive:1,perfectDrift:2,touchdown:3,escaped:4,pursuit:5,revenge:6,combo:7,knockout:8,checkpoint:9,slipPolice:10};
+  const cueIndex={nearMiss:0,overdrive:1,perfectDrift:2,touchdown:3,escaped:4,pursuit:5,revenge:6,combo:7,knockout:8,checkpoint:9,slipPolice:10,nitro:11,bump:12,deliveryPickup:13,deliveryDrop:14,deliveryMiss:15};
   let speech=null,lastCall=-Infinity,lastIndex=-1;
   function stopSpeech(){
     if(!speech)return;
@@ -120,10 +160,16 @@
     if(!commentary||!playing||document.hidden||!Object.hasOwn(cueIndex,event))return '';
     const local=calls[place]||calls.Delhi;
     const index=cueIndex[event],now=performance.now();
-    if(now-lastCall<(index===lastIndex?22500:7500))return '';
+    const delivery=/^delivery/.test(event);
+    if(!delivery&&now-lastCall<(index===lastIndex?18000:5200))return '';
+    if(delivery&&now-lastCall<850)return '';
     lastCall=now;lastIndex=index;
     const stop=index===9&&area&&neighbourhoods[place]?.find(([match])=>match.test(area));
-    const [caption,line]=stop?stop.slice(1):index===10?(escapeCall[place]||escapeCall.Delhi):local.lines[index];
+    const pool=streetCalls[place]?.[event],key=place+'/'+event;
+    const cursor=rotations.get(key)||0;
+    const chosen=pool?.length?pool[cursor%pool.length]:null;
+    if(chosen)rotations.set(key,cursor+1);
+    const [caption,line]=stop?stop.slice(1):index===10?(escapeCall[place]||escapeCall.Delhi):chosen||local.lines[index]||calls.Delhi.lines[0];
     sayLocal(line,local.lang);
     return caption
   }
