@@ -280,5 +280,5 @@
     }
     return pair[slot]=rows
   }
-  window.LocalStreets={course,sign}
+  window.LocalStreets={course,sign,nativeName:name=>native[name]||""}
 })();
