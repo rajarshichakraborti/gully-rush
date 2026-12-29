@@ -98,9 +98,9 @@
    resetTarget();state('hub');audio('select');
    RushHub.open({tab,route,ride,variant,play:launch,close:menu})
  }
- function street(tab='arcade',initialMode){
+ function street(tab='arcade',initialMode,initialVehicle){
    resetTarget();state('hub');audio('select');
-   RushStreets.open({tab,initialMode,route,ride,variant,play:launch,close:menu})
+   RushStreets.open({tab,initialMode,initialVehicle,route,ride,variant,play:launch,close:menu})
  }
  $('streets').onclick=()=>street();
  $('deliveryRush').onclick=()=>street('arcade','delivery');
@@ -312,6 +312,12 @@
    if(location.hash==='#quick'){
      history.replaceState(null,'',location.pathname+location.search);
      return quickPlay()
+   }
+   const delivery=RushDelivery.invite(location.hash,RushRoutes.list);
+   if(delivery){
+     history.replaceState(null,'',location.pathname+location.search);
+     if(delivery.route){route=delivery.route;city=route.city;routeInfo()}
+     return street('arcade','delivery',delivery.ride)
    }
    const tab={'#minute':'minute','#friends':'friends','#league':'arcade','#boss':'boss','#profile':'profile','#voice':'voice'}[location.hash]||(RushBoards.acceptInvite(location.hash)?'friends':null);
    if(tab){
