@@ -186,3 +186,23 @@
  .rr-filters .rr-compact{display:inline}
  .rr-filters button{flex:1 0 auto}
 }
+
+/* A roadbook is part of the existing map/timer, not another floating HUD. */
+#routeNav{display:grid;gap:2px;text-align:left;max-width:220px;min-width:120px;padding-left:.45em;border-left:1px solid #a4c5da55;font:700 12px/1.16 system-ui;color:#e2f7ff}
+#routeNav[hidden]{display:none}
+#navManeuver{color:#78e8ff;font-size:clamp(12px,1.7vh,16px)}
+#navCheckpoint{font-size:11px;font-weight:750;overflow-wrap:anywhere}
+#navNative{color:#c2d7e3;font:650 10px/1.15 system-ui,sans-serif}
+#circuitBar .raceClock{flex:none}
+@media(max-width:735px){
+ #circuitBar{display:grid;grid-template-columns:auto auto;gap:2px .3em;padding:.25em .38em;max-width:53vw}
+ #mini svg{width:4.2em;height:2.1em}
+ #circuitBar .raceClock{text-align:center;line-height:1.02}
+ #timer{min-width:0;font-size:14px}#remaining{font-size:9px}
+ #routeNav{grid-column:1/-1;min-width:0;max-width:100%;border-left:0;border-top:1px solid #a4c5da55;padding:.25em 0 0;text-align:center;line-height:1.1}
+ #navManeuver{font-size:12px}#navCheckpoint{font-size:10px}#navNative{font-size:9px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #routeNav{min-width:110px;max-width:150px;padding-left:.35em;line-height:1.05}
+ #navManeuver,#navCheckpoint{font-size:11px}#navNative{display:none}
+}
