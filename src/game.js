@@ -154,6 +154,7 @@
    $('menu').inert=s!=='menu';$('actions').inert=s!=='menu'&&s!=='play';$('hud').inert=s!=='play';
    show('shade',!['routes','bikes','hub','menu','play','crash','couch'].includes(s));
    $('game').dataset.race=String(!!run?.race);
+   $('game').dataset.delivery=String(!!run?.delivery);
    show('circuitBar',!!run?.race);
    if(s==='menu'||s==='play'){sound();$('shade').hidden=true;if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}
  }
@@ -648,7 +649,7 @@
        (head?'<p class="muted">Your rival left before finishing.</p>':'<p id="creditsWon" class="gain"></p>')+
        (r.penalty?'<p class="raceDetail">Includes '+r.penalty+'s in penalties</p>':'')+
        (styleRace()?'<p class="raceDetail">'+StyleRun.summary(r)+'</p>':'')+
-       (r.delivery?'<p class="raceDetail">'+r.delivery.done+'/2 deliveries · Cargo '+r.delivery.integrity+'% · '+r.delivery.missed+' missed stops</p>':'')+
+       (r.delivery?'<p class="raceDetail">'+r.delivery.done+'/2 deliveries · Cargo '+r.delivery.integrity+'% · '+r.delivery.missed+' missed bays</p>':'')+
        '<details class="recap"><summary>Race stats and splits</summary>'+
        row('At the line',ordinal(r.lineRank||r.rank)+' · '+stamp(r.t))+
        (r.pedHits?row('Pedestrian penalties','+'+r.pedHits*5+' s'):'')+(r.fines?row('Police fines','+'+r.fines*3+' s'):'')+
@@ -792,7 +793,7 @@
          const delivery=RushDelivery.status(run);
          put('deliveryTask',delivery.text);
          for(const s of run.delivery.stations)if(s.dot)s.dot.setAttribute('opacity',s.state==='waiting'?'1':'.28');
-         put('deliveryStats',run.delivery.done+'/2 delivered · Cargo '+run.delivery.integrity+'% · '+stamp(Math.max(0,run.deadline-run.official))+' left');
+         put('deliveryStats',run.delivery.done+'/2 delivered · '+(delivery.loaded?'Loaded · ':'')+'Cargo '+run.delivery.integrity+'% · '+stamp(Math.max(0,run.deadline-run.official))+' left');
          $('deliveryFill').style.width=run.delivery.integrity+'%';
          $('deliveryHUD').classList.toggle('near',delivery.near);
        }
