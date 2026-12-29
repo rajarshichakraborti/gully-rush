@@ -98,11 +98,12 @@
    resetTarget();state('hub');audio('select');
    RushHub.open({tab,route,ride,variant,play:launch,close:menu})
  }
- function street(tab='arcade'){
+ function street(tab='arcade',initialMode){
    resetTarget();state('hub');audio('select');
-   RushStreets.open({tab,route,ride,variant,play:launch,close:menu})
+   RushStreets.open({tab,initialMode,route,ride,variant,play:launch,close:menu})
  }
  $('streets').onclick=()=>street();
+ $('deliveryRush').onclick=()=>street('arcade','delivery');
  $('career').onclick=()=>tour('career');
  $('workshop').onclick=()=>tour('garage');
  $('compete').onclick=()=>tour('compete');
@@ -161,7 +162,7 @@
    if(route.cup)route=RushRoutes.byId(route.parentId);
    silence();
    if(run){RushMetrics.stop();resetTarget()}
-   refreshGarage();show('localCall',false);
+   refreshGarage();show('localCall',false);show('deliveryHUD',false);
    Highlights100.clear();online?.exit();online=null;engine.pause();run=null;view.reset();routeInfo();
    show('duelDelta',false);put('duelDelta','');$('stop').querySelector('use').setAttribute('href','#pause');$('stop').setAttribute('aria-label','Pause');$('stop').title='Pause · P';
    if(mode!=='menu'&&location.hash.startsWith('#duel='))history.replaceState(null,'',location.pathname);
@@ -355,10 +356,13 @@
    if(event==='nearMiss')engine.nearMiss(v);
    if(event==='knockout')notify(v+' out · '+run.remaining+' left',1.35);
    if(run&&event!=='finish'){
-     if(RushBooth.active()){
-       const slot=cues[event];if(slot)caption(RushBooth.say(slot,run.city))
+     if(RushBooth.active()&&cues[event]){
+       caption(RushBooth.say(cues[event],run.city))
      }else caption(engine.comment(event,run.city,event==='checkpoint'?v:null))
    }
+   if(event==='deliveryPickup'){engine.fx('select');notify('Picked up · '+v,2.1)}
+   if(event==='deliveryDrop'){engine.fx('perfect');notify('Delivered · '+v,2.1)}
+   if(event==='deliveryMiss'){engine.fx('penalty');notify('Missed bay · '+v,2.1)}
    if(event==='pedestrian'||event==='fine')localUntil=0;
    if(['coin','jump','land','smash','crash','boost'].includes(event))engine.fx(event);
    if(['land','crash','coin','smash','boost'].includes(event))view.fx(event,typeof v==='number'?v:run.x);
@@ -518,16 +522,21 @@
        dot.setAttribute('r',a===run?'8':'5');dot.setAttribute('fill',a===run?'#ffdc00':a.color);
        dot.setAttribute('stroke','#0b1535');dot.setAttribute('stroke-width','2');svg.append(dot);
        return {a,dot}
-     })
+     });
+     if(run.delivery)for(const s of run.delivery.stations){
+       const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+       const [x,y]=run.track.point(s.d);dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r','7');dot.setAttribute('fill',s.kind==='pick'?'#5bffb8':'#ff9e55');dot.setAttribute('stroke','#12243d');dot.setAttribute('stroke-width','2');svg.append(dot);s.dot=dot;
+     }
    }
    if(!reveal)RushMetrics.start(run,online?{kind:'online'}:runMeta);
    show('styleRun',styleRace());
-   show('strike',!online||!run.pack);
+   show('deliveryHUD',!!run.delivery);
+   show('strike',!run.delivery&&(!online||!run.pack));
    $('nitro').querySelector('kbd').textContent='Space';
    $('nitro').title='Nitro · Space, N or Shift';
    $('honk').classList.remove('armed');penaltyUntil=0;
    state('play');put('bonus','');notify(online?'Go!':runMeta?.objective|| (coarse()?'Hold Gas for top speed':'←  →  Steer  ·  Hold W  ·  F  Hit  ·  Space  Nitro'),online?.68:2.55);
-   show('duelDelta',!!(online||baseChallenge||run.ghostTime||(leagueMode()&&run.mode!=='autos')));
+   show('duelDelta',!!(online||baseChallenge||run.ghostTime||(leagueMode()&&run.mode!=='autos'&&!run.delivery)));
    spare=0;interval=1/60;previous=performance.now();update();
    // Paint the grid before starting the solo clock, including on a cold launch.
    if(!online){
@@ -575,7 +584,7 @@
      if(Highlights100.available())btns.splice(1,0,['Highlights',()=>Highlights100.open()]);
      startOverAt=performance.now()+640;
      dialog(out?'Knocked out':'Time’s up','<div class="result">'+stamp(r.official)+'</div><p>'+r.route.name+' · '+fmt(Math.max(0,r.length-r.d))+' m left</p><p>'+(out?
-       'You survived '+r.knockouts+' cuts. Stay out of last place every 20 seconds.':'Get to the finish before 10 minutes, including penalties.')+'</p>',btns,menu,'over');
+       'You survived '+r.knockouts+' cuts. Stay out of last place every 20 seconds.':'Get to the finish before '+stamp(r.deadline||600)+', including penalties.')+'</p>',btns,menu,'over');
      return
    }
    if(isQuick())return quickResult(r);
@@ -633,6 +642,7 @@
        (head?'<p class="muted">Your rival left before finishing.</p>':'<p id="creditsWon" class="gain"></p>')+
        (r.penalty?'<p class="raceDetail">Includes '+r.penalty+'s in penalties</p>':'')+
        (styleRace()?'<p class="raceDetail">'+StyleRun.summary(r)+'</p>':'')+
+       (r.delivery?'<p class="raceDetail">'+r.delivery.done+'/2 deliveries · Cargo '+r.delivery.integrity+'% · '+r.delivery.missed+' missed stops</p>':'')+
        '<details class="recap"><summary>Race stats and splits</summary>'+
        row('At the line',ordinal(r.lineRank||r.rank)+' · '+stamp(r.t))+
        (r.pedHits?row('Pedestrian penalties','+'+r.pedHits*5+' s'):'')+(r.fines?row('Police fines','+'+r.fines*3+' s'):'')+
@@ -748,10 +758,10 @@
    if(leagueMode()){
      const mode=runMeta.mode;
      const text=mode==='elimination'?(run.remaining>2?'Next cut · '+Math.max(1,Math.ceil(run.nextCut-run.t))+'s':'Final duel'):
-       mode==='delivery'?(run.official<600?'Time left · '+stamp(600-run.official):'Time up'):
+       mode==='delivery'?(run.official<run.deadline?'Time left · '+stamp(run.deadline-run.official):'Time up'):
        mode==='escape'?'Roadblocks cleared · '+run.blocksCleared:mode==='wrongway'?'Close passes · '+run.cuts:
        mode==='boss'?'Vs '+(runMeta.boss?.name||runMeta.boss):'Auto Wars · '+ordinal(run.rank);
-     $('duelDelta').classList.toggle('behind',mode==='elimination'&&run.rank===run.remaining||mode==='delivery'&&run.official>540);
+     $('duelDelta').classList.toggle('behind',mode==='elimination'&&run.rank===run.remaining||mode==='delivery'&&run.official>run.deadline-15);
      put('duelDelta',text)
    }else if(online||baseChallenge||run.ghostTime){
      const pace=baseChallenge&&run.ghostName!=='FRIEND';
@@ -772,6 +782,14 @@
        }
      }
      if(paintHud){
+       if(run.delivery){
+         const delivery=RushDelivery.status(run);
+         put('deliveryTask',delivery.text);
+         for(const s of run.delivery.stations)if(s.dot)s.dot.setAttribute('opacity',s.state==='waiting'?'1':'.28');
+         put('deliveryStats',run.delivery.done+'/2 delivered · Cargo '+run.delivery.integrity+'% · '+stamp(Math.max(0,run.deadline-run.official))+' left');
+         $('deliveryFill').style.width=run.delivery.integrity+'%';
+         $('deliveryHUD').classList.toggle('near',delivery.near);
+       }
        if(!$('styleRun').hidden)StyleRun.paint($('styleRun'),run);
        put('timer',stamp(run.official));put('remaining',fmt(Math.max(0,run.length-run.d))+' m left')
      }
@@ -786,7 +804,7 @@
      const title=run.pulses?'Sonic horn · H':'Honk · H';
      if($('honk').title!==title)$('honk').title=title;
    }
-   put('score',online?(online.rank?.()||(run.peer&&run.peer.d>run.d?'2nd / 2':'1st / 2')):ordinal(run.rank)+' / '+(run.remaining||run.gridSize||6));if(paintHud)put('meters',Math.round(run.v*3.6)+' km/h');put('count',run.coins);
+   put('score',run.delivery?run.delivery.done+'/2':online?(online.rank?.()||(run.peer&&run.peer.d>run.d?'2nd / 2':'1st / 2')):ordinal(run.rank)+' / '+(run.remaining||run.gridSize||6));if(paintHud)put('meters',Math.round(run.v*3.6)+' km/h');put('count',run.coins);
    $('meters').classList.toggle('flatOut',run.v>=119.85);
    $('gas').classList.toggle('down',!!run.input.gas&&!run.input.brake);
    const angle=Math.round(Math.abs(run.driftAngle));
