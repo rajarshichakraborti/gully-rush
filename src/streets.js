@@ -12,7 +12,7 @@
       eligible:r=>r.length>=4000,won:r=>r.cuts>=3,stat:r=>r.cuts+' close passes',prize:250},
     {mode:'delivery',name:'Delivery Rush',short:'Delivery',route:'sol55',weather:'Clear',
       icon:'M9 2h6m-3 1v2m6 2 2-2M12 6a8 8 0 1 0 0 16 8 8 0 0 0 0-16m0 4v4l3 2',
-      goal:'Complete both deliveries',tip:'Pick up and drop off two jobs. Move to the marked curb and brake through each bay. Keep cargo at 50% or more and beat the clock.',
+      goal:'Complete both deliveries',tip:'Two local orders. Follow the green pickup and amber drop signs. Brake in the marked bay; protect cargo and finish for quality credits. Keep cargo at 50% or more.',
       eligible:route=>RushDelivery.eligible(route),won:r=>RushDelivery.won(r),stat:r=>(r.delivery?.done||0)+'/2 jobs · '+(r.delivery?.integrity??100)+'% cargo',prize:900},
     {mode:'elimination',name:'Last Man Standing',short:'Knockout',route:'sea',weather:'Dusk',
       icon:'M3 20h18M5 17v-6h4v6m0 0V5h6v12m0 0v-4h4v4',
@@ -112,7 +112,8 @@
       message=completed?event.name+' cleared':event.goal;
       const stat=event.stat(run);if(stat)message+=' · '+stat
     }else return invalid;
-    const earned=80+Math.min(200,Math.max(0,run.coins||0)*2)+(completed?50:0)+bonus;
+    const quality=run.mode==='delivery'?RushDelivery.rating(run).bonus:0;
+    const earned=80+Math.min(200,Math.max(0,run.coins||0)*2)+(completed?50:0)+bonus+quality;
     save(data);const reward=RushHub.creditFinish(earned);
     const result={...reward,completed,next,message:message+' · '+reward.message+(volatile?' · Session only':'')};
     claims.set(run,result);
@@ -179,7 +180,7 @@
         '<button data-mode="'+e.mode+'" aria-pressed="'+(i===mode)+'" aria-label="'+e.name+'">'+icon(e.icon)+
         '<span>'+e.short+'</span>'+(data.arcade[i]?'<b>✓</b>':'')+'</button>').join('')+
         '</div><div class="sl-details">'+hero(active,event.name,spec.rideLabel+' · '+event.weather)+
-        '<section><small>'+prize+'</small><h4>'+event.goal+'</h4><p>'+event.tip+'</p></section>'+
+        '<section><small>'+prize+'</small><h4>'+event.goal+'</h4><p>'+event.tip+'</p>'+(event.mode==='delivery'?'<p><strong>Two orders</strong> · '+RushDelivery.jobs(course.city,spec.ride).join(' · ')+'</p>':'')+'</section>'+
         '<label>Track'+(fixed?'<strong>'+course.name+'</strong>':'<select aria-label="Arcade track">'+available.map(r=>
           '<option '+(r===course?'selected':'')+'>'+r.name+' · '+distance(r)+'</option>').join('')+'</select>')+'</label>'+
         (rides.length>1?'<label>Ride<select aria-label="League ride">'+rides.map(b=>'<option '+(spec===b?'selected':'')+'>'+b.rideLabel+'</option>').join('')+'</select></label>':'')+
@@ -246,3 +247,4 @@
   }
   window.RushStreets={open,finish,plate,setPlate:setTag,cleanPlate:clean}
 })();
+
