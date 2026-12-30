@@ -2,7 +2,7 @@
 // The two tokens float above the road. Their shadows are projected separately.
 (() => {
   'use strict';
-  const sizes = {bolt:[180,180], pulse:[180,180], hole:[324,120], pad:[336,160], ramp:[376,160], finish:[900,400]};
+  const sizes = {bolt:[180,180], pulse:[180,180], hole:[324,120], pad:[336,160], ramp:[376,160], finish:[900,400], 'delivery-pick':[256,360], 'delivery-drop':[256,360]};
   const cache = new Map();
   window.raceItem = kind => {
     if (cache.has(kind)) return cache.get(kind);
@@ -150,9 +150,24 @@
         p('M268 30L289 60L285 90Z','#ff8727');
       });
     }
-    if(kind==='bolt'||kind==='pulse')token(kind==='bolt');
+    function delivery(pick){
+      const accent=pick?'#5bffb8':'#ffd064',dark=pick?'#075448':'#79501b';
+      // Fixed roadside board; shape and text distinguish it without colour.
+      box(109,142,38,210,6,'#ced9db',ink,5);
+      box(94,328,68,25,5,'#454f60',ink,5);
+      box(8,9,240,185,18,ink,accent,9);
+      box(19,20,218,160,11,dark,ivory,2);
+      p('M85 45L128 28L171 45V103L128 123L85 103Z',accent,ink,5);
+      p('M85 45L128 65L171 45M128 65V123',null,ink,4);
+      c.fillStyle=ivory;c.textAlign='center';c.textBaseline='middle';
+      c.font='900 34px system-ui,sans-serif';c.fillText(pick?'PICK UP':'DROP OFF',128,151,204);
+      p('M100 207H156L128 237Z',accent,ink,3);
+    }
+    if(kind==='delivery-pick'||kind==='delivery-drop')delivery(kind==='delivery-pick');
+    else if(kind==='bolt'||kind==='pulse')token(kind==='bolt');
     else ({pad,ramp,finish,hole:pothole})[kind]();
     cache.set(kind,canvas);
     return canvas;
   };
 })();
+
