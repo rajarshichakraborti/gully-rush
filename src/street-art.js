@@ -283,6 +283,7 @@
   }
   // The plate is private to the local rider. Keep a single last-used canvas
   // so testing new registrations cannot accumulate textures across races.
+  const defaultPlate=city=>({Bengaluru:'KA',Kolkata:'WB',Mumbai:'MH',Delhi:'DL'}[city]||'KA')+'-RUSH';
   let registration,plateImage;
   function plate(text){
     if(typeof text!=='string'||!/^[A-Z0-9-]{1,8}$/.test(text))return null;
@@ -497,5 +498,6 @@
       }
     }
   }
-  window.StreetArt={laneMarks,shop,cart,lanterns,obstacle,obstacleW,wash,rain,livery,paintSprite,plate,feature,localTrain,nearBrush};
+  window.StreetArt={laneMarks,shop,cart,lanterns,obstacle,obstacleW,wash,rain,livery,paintSprite,plate,defaultPlate,feature,localTrain,nearBrush};
 })();
+
