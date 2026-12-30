@@ -422,6 +422,26 @@
        for(const s of [-1,1])poly('#deff56',px(lane+s*.37,a),py(a),px(lane,b),py(b),px(lane,b*1.043),py(b*1.043),px(lane+s*.37,a*1.05),py(a*1.05))
      }
    }
+   // Delivery markers are renderer-only; they cannot collide, grant items,
+   // or change the deterministic race simulation.
+   const bay=run.delivery?.stations[run.delivery.index];
+   if(bay){
+     const z=bay.d-travel,accent=bay.kind==='pick'?'#5bffb8':'#ffd064';
+     if(z>-34&&z<270){
+       const back=Math.max(0,z-34),front=Math.min(300,z+34);
+       if(front>back){
+         const k=min(V,scale(back)),r=min(V,scale(front));
+         span(accent,bay.lane-.48,bay.lane-.40,k,r);
+         span(accent,bay.lane+.40,bay.lane+.48,k,r);
+         for(let d=back;d<front-2;d+=8){
+           const a=min(V,scale(d)),b=min(V,scale(d+2));
+           span(accent,bay.lane-.4,bay.lane+.4,a,b)
+         }
+       }
+       if(z>0)vis.push({kind:bay.kind==='pick'?'delivery-pick':'delivery-drop',d:bay.d,lane:Math.sign(bay.lane)*1.57});
+       vis.sort((a,b)=>b.d-a.d)
+     }
+   }
    for(const o of vis)if(o.kind==='gap'){
      let k=min(V+.02,scale(o.d-travel)),r=scale(o.d+o.len-travel);
      if(k<=r)continue;
@@ -443,6 +463,7 @@
        continue
      }
      if(kind==='coin'){coin(o.lane,z,o.rise);continue}
+     if(kind==='delivery-pick'||kind==='delivery-drop'){sprite(raceItem(kind),x,y,L*k*.80);continue}
      const streetObj=window.StreetArt?.obstacle(kind);
      if(streetObj){
        if(z>0||abs(o.lane-run.x)>.64){
@@ -612,7 +633,7 @@
    c.scale(sc,sy);
    if(run?.power&&!usingGL){c.shadowColor='#ffb800';c.shadowBlur=22*D}
    sprite(img,0,0,w);
-   const plate=window.StreetArt?.plate?.(run?run.plate:data.plate);
+   const plate=window.StreetArt?.plate?.((run?run.plate:data.plate)||window.StreetArt?.defaultPlate?.(run?.city||city));
    if(plate){
      const anchor=ride==='bike'?(variant==='delivery'?.445:.46):
        ride==='scooter'?.34:ride==='car'?.222:ride==='bus'?.15:ride==='erickshaw'?.2:.224;
@@ -881,3 +902,4 @@
  return {resize,render,warm,fx,gpu:()=>usingGL?(gl.draw?"Three.js · WebGL 2":"WebGL"):"Canvas",dispose(){gl?.dispose?.()},reset:reset};
  }
 })();
+
