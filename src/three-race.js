@@ -1056,7 +1056,7 @@
          brakeLamps[litCount++]=(owner.input?.brake||owner.stun?1.22:.52)*(owner===run?1:min(1,1.4-z/52));
        }
        if(owner===run){
-         registration(model,kind,run.plate);
+         registration(model,kind,run.plate||art?.defaultPlate?.(run.city));
          const luminosity=owner.input?.brake?.93:.48*night+.37*wet;
          if(!reducedDetail&&!run.garage&&!pose&&!spin&&luminosity>.04)taillights(model,kind,luminosity)
        }
@@ -1081,6 +1081,25 @@
              quad(0xffffff,f-.065,y+.36,r,f+.065,y+.36,r,tip-.01,y+.18,r+.62*len,tip+.01,y+.18,r+.62*len)
            }
          }
+       }
+     }
+     const bay=run.delivery?.stations[run.delivery.index];
+     if(bay){
+       const z=bay.d-travel,accent=bay.kind==='pick'?0x5bffb8:0xffd064;
+       if(z>-34&&z<254){
+         const near=Math.max(0,z-34),far=Math.min(254,z+34);
+         // Thin longitudinal stripes and crossbars follow the same road
+         // geometry as the nearest moving traffic, without new colliders.
+         for(let a=near;a<far;a+=8){
+           const b=Math.min(far,a+7.9);
+           for(const offset of [-.44,.44]){
+             const x=roadX(bay.lane+offset,a),xx=roadX(bay.lane+offset,b);
+             quad(accent,x-.12,.057,-depth*a,x+.12,.057,-depth*a,xx-.12,.057,-depth*b,xx+.12,.057,-depth*b)
+           }
+           const x=roadX(bay.lane-.40,a),xx=roadX(bay.lane+.40,a);
+           quad(accent,x,.057,-depth*a,xx,.057,-depth*a,x,.057,-depth*(a+1.2),xx,.057,-depth*(a+1.2))
+         }
+         if(z>0)card(raceItem(bay.kind==='pick'?'delivery-pick':'delivery-drop'),roadX(1.57*Math.sign(bay.lane),z),2.5,-depth*z,3.2,4.5,dir(z))
        }
      }
      for(const o of run.items){
@@ -1249,3 +1268,4 @@
    return {draw,prime,sharedSky:true,lost:()=>failed||context.isContextLost(),dispose(){disposed=true;weather?.dispose?.();reflection?.dispose();optics?.dispose();renderer.dispose();renderer.forceContextLoss()}}
  };
 })();
+
