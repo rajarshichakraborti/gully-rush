@@ -97,3 +97,8 @@ dialog.streetLeague[open]{display:flex;flex-direction:column}
 #game[data-race=true][data-delivery=true] #circuitBar~:is(#notice,#bonus,#jumpWarn){top:calc(var(--top) + 250px);font-size:clamp(18px,3vh,30px);max-width:88vw}
 @media(max-width:735px) and (orientation:portrait){#game[data-delivery=true] #deliveryHUD{top:calc(var(--top) + 136px);width:min(75vw,330px)}#game[data-race=true][data-delivery=true] #circuitBar~:is(#notice,#bonus,#jumpWarn){top:calc(var(--top) + 233px);font-size:clamp(14px,4vw,21px)}}
 @media(max-height:560px) and (orientation:landscape){#game[data-delivery=true] #deliveryHUD{top:calc(var(--top) + 68px);width:min(46vw,340px);padding:.3em .55em;font-size:11px}#game[data-race=true][data-delivery=true] #circuitBar~:is(#notice,#bonus,#jumpWarn){top:calc(var(--top) + 140px);font-size:15px;max-width:60vw}}
+
+
+#deliveryPlace{color:#fff8d6!important;font-weight:800;margin:.25em 0!important}#deliveryPlace:empty{display:none!important}
+@media(max-width:735px) and (orientation:portrait){#game[data-race=true][data-delivery=true] #circuitBar~:is(#notice,#bonus,#jumpWarn){top:calc(var(--top) + 260px)}}
+@media(max-height:560px) and (orientation:landscape){#game[data-race=true][data-delivery=true] #circuitBar~:is(#notice,#bonus,#jumpWarn){top:calc(var(--top) + 158px)}}
