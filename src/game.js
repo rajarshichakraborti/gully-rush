@@ -367,8 +367,8 @@
        caption(RushBooth.say(cues[event],run.city))
      }else caption(engine.comment(event,run.city,event==='checkpoint'?v:null))
    }
-   if(event==='deliveryPickup'){engine.fx('select');notify('Picked up · '+v,2.1)}
-   if(event==='deliveryDrop'){engine.fx('perfect');notify('Delivered · '+v,2.1)}
+   if(event==='deliveryPickup'){engine.fx('select');notify('Picked up · '+v,2.1);caption(RushDelivery.call(run.city,'pick'))}
+   if(event==='deliveryDrop'){engine.fx('perfect');notify('Delivered · '+v,2.1);caption(RushDelivery.call(run.city,'drop'))}
    if(event==='deliveryMiss'){engine.fx('penalty');notify('Missed bay · '+v,2.1)}
    if(event==='pedestrian'||event==='fine')localUntil=0;
    if(['coin','jump','land','smash','crash','boost'].includes(event))engine.fx(event);
@@ -655,7 +655,7 @@
        (head?'<p class="muted">Your rival left before finishing.</p>':'<p id="creditsWon" class="gain"></p>')+
        (r.penalty?'<p class="raceDetail">Includes '+r.penalty+'s in penalties</p>':'')+
        (styleRace()?'<p class="raceDetail">'+StyleRun.summary(r)+'</p>':'')+
-       (r.delivery?'<p class="raceDetail">'+r.delivery.done+'/2 deliveries · Cargo '+r.delivery.integrity+'% · '+r.delivery.missed+' missed bays</p>':'')+
+       (r.delivery?'<p class="raceDetail">'+r.delivery.done+'/2 deliveries · Cargo '+r.delivery.integrity+'% · '+r.delivery.missed+' missed bays</p><p class="raceDetail">Shift rating '+RushDelivery.rating(r).grade+' · '+RushDelivery.rating(r).score+'/100 · +'+RushDelivery.rating(r).bonus+' quality credits</p>':'')+
        '<details class="recap"><summary>Race stats and splits</summary>'+
        row('At the line',ordinal(r.lineRank||r.rank)+' · '+stamp(r.t))+
        (r.pedHits?row('Pedestrian penalties','+'+r.pedHits*5+' s'):'')+(r.fines?row('Police fines','+'+r.fines*3+' s'):'')+
@@ -798,6 +798,7 @@
        if(run.delivery){
          const delivery=RushDelivery.status(run);
          put('deliveryTask',delivery.text);
+         put('deliveryPlace',delivery.detail);
          for(const s of run.delivery.stations)if(s.dot)s.dot.setAttribute('opacity',s.state==='waiting'?'1':'.28');
          put('deliveryStats',run.delivery.done+'/2 delivered · '+(delivery.loaded?'Loaded · ':'')+'Cargo '+run.delivery.integrity+'% · '+stamp(Math.max(0,run.deadline-run.official))+' left');
          $('deliveryFill').style.width=run.delivery.integrity+'%';
@@ -1042,3 +1043,4 @@
  requestAnimationFrame(frame);
  window.addEventListener('hashchange',invitation);
 })();
+
