@@ -96,39 +96,43 @@
   const streetCalls={
     Bengaluru:{
       nearMiss:[['Ayyo, swalpa gap-u!', 'ಅಯ್ಯೋ, ಸ್ವಲ್ಪ ಗ್ಯಾಪು!'],['Sakkat escape, maga!', 'ಸಕ್ಕತ್ ಎಸ್ಕೇಪ್ ಮಗಾ!']],
-      nitro:[['Banni guru, full speed!', 'ಬನ್ನಿ ಗುರು, ಫುಲ್ ಸ್ಪೀಡ್!'],['Maga, josh ide!', 'ಮಗಾ, ಜೋಶ್ ಇದೆ!']],
+      nitro:[['Banni guru, full speed!', 'ಬನ್ನಿ ಗುರು, ಫುಲ್ ಸ್ಪೀಡ್!'],['Maga, josh ide!', 'ಮಗಾ, ಜೋಶ್ ಇದೆ!'],["Coffee power, guru!","ಕಾಫಿ ಪವರ್ ಗುರು!"],["Build green, maga!","ಬಿಲ್ಡ್ ಗ್ರೀನ್ ಮಗಾ!"]],
       deliveryPickup:[['Order ready, guru!', 'ಆರ್ಡರ್ ರೆಡಿ ಗುರು!']],
       deliveryDrop:[['Parcel kottaytu, maga!', 'ಪಾರ್ಸೆಲ್ ಕೊಟ್ಟಾಯ್ತು ಮಗಾ!']],
       deliveryMiss:[['Ayyo, stop miss aaytu!', 'ಅಯ್ಯೋ, ಸ್ಟಾಪ್ ಮಿಸ್ ಆಯ್ತು!']],
       bump:[['Swalpa nodi, guru!', 'ಸ್ವಲ್ಪ ನೋಡಿ ಗುರು!']],
-      perfectDrift:[['Sakkat control, maga!', 'ಸಕ್ಕತ್ ಕಂಟ್ರೋಲ್ ಮಗಾ!']]
+      perfectDrift:[['Sakkat control, maga!', 'ಸಕ್ಕತ್ ಕಂಟ್ರೋಲ್ ಮಗಾ!'],["Sakkat move, maga!","ಸಕ್ಕತ್ ಮೂವ್ ಮಗಾ!"],["Dose tara smooth-u!","ದೋಸೆ ಥರ ಸ್ಮೂತು!"]],
+      touchdown:[["Ayyo, cinema landing-u!","ಅಯ್ಯೋ, ಸಿನಿಮಾ ಲ್ಯಾಂಡಿಂಗು!"]]
     },
     Kolkata:{
       nearMiss:[['O dada, alper jonno!', 'ও দাদা, অল্পের জন্য!'],['Ekdom gheshe gelo!', 'একদম ঘেঁষে গেল!']],
-      nitro:[['Ebar chap dao, dada!', 'এবার চাপ দাও দাদা!'],['Byapok speed!', 'ব্যাপক স্পিড!']],
+      nitro:[['Ebar chap dao, dada!', 'এবার চাপ দাও দাদা!'],['Byapok speed!', 'ব্যাপক স্পিড!'],["Phuchkar jhaal, dada!","ফুচকার ঝাল, দাদা!"],["Cha shesh, ebar race!","চা শেষ, এবার রেস!"]],
       deliveryPickup:[['Dada, order ready!', 'দাদা, অর্ডার রেডি!']],
       deliveryDrop:[['Baah! Parcel pouchhe gechhe!', 'বাহ! পার্সেল পৌঁছে গেছে!']],
       deliveryMiss:[['Arey, stop ta chole gelo!', 'আরে, স্টপটা চলে গেল!']],
       bump:[['Dada, dekhe chalao!', 'দাদা, দেখে চালাও!']],
-      perfectDrift:[['Darun baank niyechho!', 'দারুণ বাঁক নিয়েছ!']]
+      perfectDrift:[['Darun baank niyechho!', 'দারুণ বাঁক নিয়েছ!'],["Baah, ki sundor baank!","বাহ, কী সুন্দর বাঁক!"],["Mishtir moto smooth!","মিষ্টির মতো স্মুথ!"]],
+      touchdown:[["Ek take-e landing, dada!","এক টেকে ল্যান্ডিং, দাদা!"]]
     },
     Mumbai:{
       nearMiss:[['Arey baap re, thodkyat!', 'अरे बाप रे, थोडक्यात!'],['Bagh re bhau!', 'बघ रे भाऊ!']],
-      nitro:[['Kay bhau, jhakaas!', 'काय भाऊ, झकास!'],['Bhau, ek number!', 'भाऊ, एक नंबर!']],
+      nitro:[['Kay bhau, jhakaas!', 'काय भाऊ, झकास!'],['Bhau, ek number!', 'भाऊ, एक नंबर!'],["Bhau, cutting power!","भाऊ, कटिंग पॉवर!"],["Express mode, bhau!","एक्सप्रेस मोड, भाऊ!"]],
       deliveryPickup:[['Bhau, parcel tayaar!', 'भाऊ, पार्सल तयार!']],
       deliveryDrop:[['Zala re bhau, delivery!', 'झालं रे भाऊ, डिलिव्हरी!']],
       deliveryMiss:[['Arey, thamba chukla!', 'अरे, थांबा चुकला!']],
       bump:[['Jara sambhalun, bhau!', 'जरा सांभाळून भाऊ!']],
-      perfectDrift:[['Ek number valan!', 'एक नंबर वळण!']]
+      perfectDrift:[['Ek number valan!', 'एक नंबर वळण!'],["Makkhanasarkha valan!","मक्खनासारखं वळण!"],["Jhakaas control, bhau!","झकास कंट्रोल, भाऊ!"]],
+      touchdown:[["Ekach take madhye landing!","एकाच टेकमध्ये लँडिंग!"]]
     },
     Delhi:{
       nearMiss:[['O bhai, baal baal!', 'ओ भाई, बाल बाल!'],['Arre yaar, gap dekha?', 'अरे यार, गैप देखा?']],
-      nitro:[['Oye hoye, kya baat hai!', 'ओए होए, क्या बात है!'],['Bhagao bhai, full josh!', 'भगाओ भाई, फुल जोश!']],
+      nitro:[['Oye hoye, kya baat hai!', 'ओए होए, क्या बात है!'],['Bhagao bhai, full josh!', 'भगाओ भाई, फुल जोश!'],["Bhai, extra chutney!","भाई, एक्स्ट्रा चटनी!"],["Chai se bhi zyada josh!","चाय से भी ज़्यादा जोश!"]],
       deliveryPickup:[['Bhai, order taiyaar!', 'भाई, ऑर्डर तैयार!']],
       deliveryDrop:[['Kaam ho gaya, boss!', 'काम हो गया, बॉस!']],
       deliveryMiss:[['Arre, stop nikal gaya!', 'अरे, स्टॉप निकल गया!']],
       bump:[['Dekh ke, bhai!', 'देख के, भाई!']],
-      perfectDrift:[['Kya control hai, yaar!', 'क्या कंट्रोल है, यार!']]
+      perfectDrift:[['Kya control hai, yaar!', 'क्या कंट्रोल है, यार!'],["Oye, makkhan jaisa mod!","ओए, मक्खन जैसा मोड़!"],["Bhai, bilkul smooth!","भाई, बिल्कुल स्मूथ!"]],
+      touchdown:[["Ek take mein landing, boss!","एक टेक में लैंडिंग, बॉस!"]]
     }
   };
   const rotations=new Map();
