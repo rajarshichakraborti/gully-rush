@@ -58,7 +58,7 @@
       g.font='900 39px "Arial Black",system-ui,sans-serif';g.fillText(english,353,y+43,216);
        // Original city-culture banner on the existing shop facade, cached
        // with the texture in both the Three.js and raster renderers.
-       const poster=window.RushCulture?.poster(city,id);
+       const poster=window.RushCulture?.poster(city,id,evening);
        if(poster){
          g.fillStyle='#15213b';g.fillRect(20,y+83,w-40,34);
          g.fillStyle=gold;g.fillRect(24,y+86,w-48,2);
