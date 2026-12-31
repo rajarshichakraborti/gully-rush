@@ -1,0 +1,19 @@
+/* Read the street feed in the garage or after a race, never while steering. */
+#tour #cultureFeed svg{color:#8bffc8}
+#info .cultureNote{font-size:13px;color:#c2e2f6;margin:.25em 0 .7em}
+#info .cultureTitle{margin:1em 0 .35em;font-size:15px;text-align:left;color:#ffdb73}
+.cultureList{display:grid;gap:8px;padding:0;margin:8px 0;list-style:none;text-align:left}
+.cultureList li{display:grid;gap:4px;padding:10px 12px;border:1px solid #577da1;border-radius:10px;background:#112344}
+.cultureList li strong{color:#90ffe3;font-size:12px;line-height:1.3}
+.cultureList li span{font-size:14px;line-height:1.4;color:#f2f6ff;overflow-wrap:anywhere}
+#info .cultureRecap{border-radius:13px;background:#0e1b3866;padding:8px 13px;margin-top:12px;font-size:14px;text-align:left}
+.cultureRecap summary{cursor:pointer;font-weight:850;color:#bff9ff}
+.cultureRecap>small{display:block;margin:.6em 0;color:#c2e2f6}
+@media(max-width:860px) and (orientation:portrait),(max-aspect-ratio:10/11){
+  #tour{top:42%;width:min(94vw,480px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+  #tour button{width:100%;min-width:0;justify-content:center;padding:0 3px;font-size:clamp(10px,2.7vw,15px);gap:4px}
+  #tour button svg{flex:none}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #tour #cultureFeed{display:none} /* Accessible from Driver profile on compact screens. */
+}
