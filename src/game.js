@@ -189,7 +189,10 @@
    dialog('Street Feed','<p class="cultureNote">Fictional city chatter · not live social posts.</p>',[['Back',back]],back);
    const host=$('info'),heading=document.createElement('h3');
    heading.className='cultureTitle';heading.textContent=city;
-   host.append(heading,RushCulture.list(RushCulture.posts(city)));
+   const featured=RushCulture.trackPost(city,route),posts=RushCulture.posts(city);
+   host.append(heading);
+   if(featured)host.append(RushCulture.list([featured]));
+   host.append(RushCulture.list(posts.slice(0,6)),RushCulture.archive(posts.slice(6)));
    if(lastCulture?.city===city)RushCulture.recap(host,lastCulture)
  }
  $('cultureFeed').onclick=()=>cultureMenu();
@@ -370,7 +373,7 @@
  function notify(s,len=1.4){if(t<penaltyUntil)return;put('bonus','');put('notice',s);noticeUntil=t+len}
  function bonus(s){if(t>=noticeUntil){put('bonus',s);bonusUntil=t+.68}}
  function events(event,v){
-   if(event!=='finish')RushCulture.record(run?.culture,event);
+   if(event!=='finish')RushCulture.record(run?.culture,event,v);
    if(event==='nearMiss')engine.nearMiss(v);
    if(event==='knockout')notify(v+' out · '+run.remaining+' left',1.35);
    if(run&&event!=='finish'){
@@ -470,6 +473,7 @@
    put('gridCity',run.city);
    put('gridRoute',route.name.replace(' to ',' → '));
    put('gridSpec',rideName()+'  /  '+(route.length/1000).toFixed(2)+' km');
+   put('gridMeme',RushCulture.trackLine(run.city,run.route));
    lights.className='';
    for(const lamp of lights.children)lamp.className='';
    film.style.opacity='1';bill.style.opacity='1';bill.style.translate='0';
@@ -517,7 +521,7 @@
    const reveal=!quick&&!online&&!reducedGrid.matches&&lastGrid!==route.id;
    silence();view.reset();engine.unlock();engine.fx(reveal?'roll':'start');engine.play((quick?.route||route).city,online?.vehicle.variant||quick?.variant||variant);RushAnnouncer.warm();
    run=new Gully.Race(online?.vehicle.ride||quick?.ride||ride,quick?.route||route,events,online?.vehicle.variant||quick?.variant||variant);
-   run.culture=RushCulture.session(run.city);
+   run.culture=RushCulture.session(run.city,run.route);
    baseChallenge=online?0:challengeTime;
    run.challengeTime=baseChallenge;
    const settings=RushHub.settings(run.ride,run.variant);
