@@ -56,6 +56,15 @@
       g.textAlign='center';g.textBaseline='middle';g.fillStyle=paper;
       g.font='900 46px system-ui, sans-serif';g.fillText(local,118,y+43,199);
       g.font='900 39px "Arial Black",system-ui,sans-serif';g.fillText(english,353,y+43,216);
+       // Original city-culture banner on the existing shop facade, cached
+       // with the texture in both the Three.js and raster renderers.
+       const poster=window.RushCulture?.poster(city,id);
+       if(poster){
+         g.fillStyle='#15213b';g.fillRect(20,y+83,w-40,34);
+         g.fillStyle=gold;g.fillRect(24,y+86,w-48,2);
+         g.fillStyle=paper;g.font='900 23px system-ui,sans-serif';
+         g.fillText(poster,w/2,y+101,w-58)
+       }
       // Painted, city-specific balcony textiles.
       const offset=h>850?2:1;
       for(let j=0;j<offset;j++){
