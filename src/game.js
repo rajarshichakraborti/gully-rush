@@ -158,6 +158,7 @@
    show('circuitBar',!!run?.race);
    if(s==='menu'||s==='play'){sound();$('shade').hidden=true;if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}
  }
+ let lastCulture=null;
  function menu(){
    RushQuick.paint();
    if(route.cup)route=RushRoutes.byId(route.parentId);
@@ -183,6 +184,15 @@
  }
  $('shade').querySelector('.close').onclick=()=>actionClose?.();
  $('shade').addEventListener('click',e=>{if(e.target===$('shade'))actionClose?.()});
+ function cultureMenu(back=menu){
+   audio('select');
+   dialog('Street Feed','<p class="cultureNote">Fictional city chatter · not live social posts.</p>',[['Back',back]],back);
+   const host=$('info'),heading=document.createElement('h3');
+   heading.className='cultureTitle';heading.textContent=city;
+   host.append(heading,RushCulture.list(RushCulture.posts(city)));
+   if(lastCulture?.city===city)RushCulture.recap(host,lastCulture)
+ }
+ $('cultureFeed').onclick=()=>cultureMenu();
  const row=(a,b)=>'<div class="row"><b>'+a+'</b><span>'+b+'</span></div>';
  function profile(){
    audio('select');const allowed=RushMetrics.supported(),enabled=RushMetrics.enabled();
@@ -191,7 +201,7 @@
      '<div class="driverCard"><svg><use href="#trophy"/></svg><div><small>'+route.name+'</small><strong>'+(best?stamp(best):'Set a time')+'</strong><small>Personal best · ₹ '+fmt(RushHub.wallet())+' credits</small></div></div>'+
      '<label class="meterSwitch"><input id="statsToggle" type="checkbox" '+(enabled?'checked ':'')+(allowed?'':'disabled ')+'>Share anonymous race stats</label>'+
      '<p class="featureNote">'+(allowed?'Optional. Counts races, return visits, tracks, vehicles, link sources, collisions, performance and errors. No names, player IDs or referral URLs. Turn it off anytime.':'Stats sharing is disabled by your browser’s privacy settings.')+'</p>',
-     [['Best times',scores],['Cloud saves',()=>RushCloud.open(dialog,profile)],['BLR sprint',()=>launch(featured())],['City Cup',()=>location.assign('/race/')],['Back',menu]],menu,'profile');
+     [['Best times',scores],['Street Feed',()=>cultureMenu(profile)],['Cloud saves',()=>RushCloud.open(dialog,profile)],['BLR sprint',()=>launch(featured())],['City Cup',()=>location.assign('/race/')],['Back',menu]],menu,'profile');
    $('statsToggle').onchange=e=>{RushMetrics.set(e.target.checked);e.target.checked=RushMetrics.enabled()}
  }
  $('driver').onclick=profile;
@@ -360,6 +370,7 @@
  function notify(s,len=1.4){if(t<penaltyUntil)return;put('bonus','');put('notice',s);noticeUntil=t+len}
  function bonus(s){if(t>=noticeUntil){put('bonus',s);bonusUntil=t+.68}}
  function events(event,v){
+   if(event!=='finish')RushCulture.record(run?.culture,event);
    if(event==='nearMiss')engine.nearMiss(v);
    if(event==='knockout')notify(v+' out · '+run.remaining+' left',1.35);
    if(run&&event!=='finish'){
@@ -506,6 +517,7 @@
    const reveal=!quick&&!online&&!reducedGrid.matches&&lastGrid!==route.id;
    silence();view.reset();engine.unlock();engine.fx(reveal?'roll':'start');engine.play((quick?.route||route).city,online?.vehicle.variant||quick?.variant||variant);RushAnnouncer.warm();
    run=new Gully.Race(online?.vehicle.ride||quick?.ride||ride,quick?.route||route,events,online?.vehicle.variant||quick?.variant||variant);
+   run.culture=RushCulture.session(run.city);
    baseChallenge=online?0:challengeTime;
    run.challengeTime=baseChallenge;
    const settings=RushHub.settings(run.ride,run.variant);
@@ -584,11 +596,14 @@
        row('Sprint best',stamp(score.best))+row('Daily run',detail)+
        '<p><em>'+score.reward.message+'</em></p>'+
        '<p class="raceDetail">Tomorrow · '+score.tomorrow+' · Midnight IST'+(score.sessionOnly?' · Session only':'')+'</p>',
-       opts,menu,'over')
+       opts,menu,'over');
+     RushCulture.recap($('info'),r.culture)
    })
  }
  function finishRace(){
    silence();engine.pause();state('crash');const r=run,head=!!online;
+   if(r.over==='finish')RushCulture.record(r.culture,'finish');
+   lastCulture=r.culture;
    RushMetrics.finish(r);show('localCall',false);
    Highlights100.finish(r);
    if(r.over!=='finish'){
@@ -598,6 +613,7 @@
      startOverAt=performance.now()+640;
      dialog(out?'Knocked out':'Time’s up','<div class="result">'+stamp(r.official)+'</div><p>'+r.route.name+' · '+fmt(Math.max(0,r.length-r.d))+' m left</p><p>'+(out?
        'You survived '+r.knockouts+' cuts. Stay out of last place every 20 seconds.':'Get to the finish before '+stamp(r.deadline||600)+', including penalties.')+'</p>',btns,menu,'over');
+     RushCulture.recap($('info'),r.culture);
      return
    }
    if(isQuick())return quickResult(r);
@@ -687,6 +703,7 @@
        }
        recap.append(extra)
      }
+     RushCulture.recap($('info'),r.culture);
      if(!head)put('creditsWon',reward.message);
      if(winLine){
        const tag=document.createElement('p');tag.className='minuteBest';tag.textContent=winLine;$('info').prepend(tag)
